@@ -1,0 +1,327 @@
+{
+  "generated_at": "2026-12-24T18:42:25+00:00",
+  "manifest": {
+    "path": "examples_manifest.csv",
+    "objects": 246150,
+    "units": 87,
+    "images": 1150,
+    "crops": 76,
+    "classes": 172
+  },
+  "parameters": {
+    "method": "greedy",
+    "optimized": true,
+    "val_size": 0.15,
+    "test_size": 0.15,
+    "train_size": 0.7,
+    "seed": 42,
+    "min_crop_units": 3
+  },
+  "splits": {
+    "train": {
+      "units": 56,
+      "images": 753,
+      "objects": 172295,
+      "share": 0.699959,
+      "target": 0.7,
+      "deviation_pp": -0.004
+    },
+    "val": {
+      "units": 15,
+      "images": 219,
+      "objects": 36933,
+      "share": 0.150043,
+      "target": 0.15,
+      "deviation_pp": 0.004
+    },
+    "test": {
+      "units": 16,
+      "images": 178,
+      "objects": 36922,
+      "share": 0.149998,
+      "target": 0.15,
+      "deviation_pp": -0.0
+    }
+  },
+  "checks": {
+    "units_assigned_exactly_once": true,
+    "unit_leakage": 0,
+    "image_leakage": 0,
+    "object_leakage": 0,
+    "tolerance_pp": 3.0,
+    "max_deviation_pp": 0.004,
+    "within_tolerance": true,
+    "eligible_crops": 59,
+    "eligible_crops_covered": 59,
+    "crop_coverage_ok": true
+  },
+  "crop_coverage": {
+    "min_units": 3,
+    "eligible": 59,
+    "covered_in_val": 59,
+    "covered_in_test": 59,
+    "not_covered": [
+      {
+        "crop": "barley_spike",
+        "units": 2,
+        "objects": 106,
+        "in_val": false,
+        "in_test": true,
+        "reason": "встречается только в 2 выезд(ах), меньше порога 3"
+      },
+      {
+        "crop": "borage",
+        "units": 1,
+        "objects": 9,
+        "in_val": false,
+        "in_test": false,
+        "reason": "встречается только в 1 выезд(ах), меньше порога 3"
+      },
+      {
+        "crop": "buckwheat_seed_cluster",
+        "units": 1,
+        "objects": 1,
+        "in_val": false,
+        "in_test": true,
+        "reason": "встречается только в 1 выезд(ах), меньше порога 3"
+      },
+      {
+        "crop": "canadian_fleabane",
+        "units": 2,
+        "objects": 39,
+        "in_val": true,
+        "in_test": false,
+        "reason": "встречается только в 2 выезд(ах), меньше порога 3"
+      },
+      {
+        "crop": "common_cocklebur",
+        "units": 2,
+        "objects": 6,
+        "in_val": false,
+        "in_test": true,
+        "reason": "встречается только в 2 выезд(ах), меньше порога 3"
+      },
+      {
+        "crop": "common_groundsel",
+        "units": 2,
+        "objects": 3,
+        "in_val": false,
+        "in_test": true,
+        "reason": "встречается только в 2 выезд(ах), меньше порога 3"
+      },
+      {
+        "crop": "common_mallow",
+        "units": 2,
+        "objects": 14,
+        "in_val": false,
+        "in_test": false,
+        "reason": "встречается только в 2 выезд(ах), меньше порога 3"
+      },
+      {
+        "crop": "corn_spurrey",
+        "units": 2,
+        "objects": 10,
+        "in_val": true,
+        "in_test": true,
+        "reason": "встречается только в 2 выезд(ах), меньше порога 3"
+      },
+      {
+        "crop": "ladys_thumb",
+        "units": 2,
+        "objects": 19,
+        "in_val": true,
+        "in_test": false,
+        "reason": "встречается только в 2 выезд(ах), меньше порога 3"
+      },
+      {
+        "crop": "leafy_spurge",
+        "units": 1,
+        "objects": 27,
+        "in_val": true,
+        "in_test": false,
+        "reason": "встречается только в 1 выезд(ах), меньше порога 3"
+      },
+      {
+        "crop": "maize",
+        "units": 1,
+        "objects": 68,
+        "in_val": false,
+        "in_test": true,
+        "reason": "встречается только в 1 выезд(ах), меньше порога 3"
+      },
+      {
+        "crop": "oat_panicle",
+        "units": 1,
+        "objects": 1,
+        "in_val": false,
+        "in_test": false,
+        "reason": "встречается только в 1 выезд(ах), меньше порога 3"
+      },
+      {
+        "crop": "pale_persicaria",
+        "units": 1,
+        "objects": 3,
+        "in_val": false,
+        "in_test": false,
+        "reason": "встречается только в 1 выезд(ах), меньше порога 3"
+      },
+      {
+        "crop": "sugar_beet",
+        "units": 2,
+        "objects": 2,
+        "in_val": true,
+        "in_test": false,
+        "reason": "встречается только в 2 выезд(ах), меньше порога 3"
+      },
+      {
+        "crop": "sun_spurge",
+        "units": 1,
+        "objects": 2,
+        "in_val": false,
+        "in_test": true,
+        "reason": "встречается только в 1 выезд(ах), меньше порога 3"
+      },
+      {
+        "crop": "tufted_vetch",
+        "units": 1,
+        "objects": 40,
+        "in_val": false,
+        "in_test": true,
+        "reason": "встречается только в 1 выезд(ах), меньше порога 3"
+      },
+      {
+        "crop": "wormwood",
+        "units": 2,
+        "objects": 157,
+        "in_val": true,
+        "in_test": true,
+        "reason": "встречается только в 2 выезд(ах), меньше порога 3"
+      }
+    ]
+  },
+  "object_classes": {
+    "total": 172,
+    "missing_from_val_or_test": [
+      "crop__barley@grain_filling",
+      "crop__barley@heading_flowering",
+      "crop__barley@ripening",
+      "crop__barley@stem_elongation",
+      "crop__barley_spike",
+      "crop__buckwheat@branching_budding",
+      "crop__buckwheat@flowering",
+      "crop__buckwheat_seed_cluster",
+      "crop__cabbage@emergence_seedling",
+      "crop__maize@emergence",
+      "crop__oat@grain_filling",
+      "crop__oat@ripening",
+      "crop__oat@stem_elongation",
+      "crop__oat_panicle",
+      "crop__pea@pod_development",
+      "crop__pea@ripening",
+      "crop__pea@vegetative",
+      "crop__potato@flowering",
+      "crop__potato@vegetative_canopy",
+      "crop__rapeseed@budding",
+      "crop__rapeseed@flowering",
+      "crop__sunflower@emergence",
+      "crop__sunflower@flowering",
+      "crop__sunflower@ripening",
+      "crop__sunflower@seed_filling",
+      "crop__wheat@heading_flowering",
+      "crop__wheat@ripening",
+      "disease__buckwheat__bacterial_blight",
+      "disease__buckwheat__downy_mildew",
+      "disease__buckwheat__gray_mold",
+      "disease__buckwheat__phytophthora_blight",
+      "disease__cabbage__bacterial_soft_rot",
+      "disease__cabbage__black_rot",
+      "disease__pea",
+      "disease__pea__ascochyta_blight",
+      "disease__pea__rust",
+      "disease__potato",
+      "disease__sunflower",
+      "disease__sunflower__septoria_leaf_spot",
+      "pest__barley__aphid",
+      "pest__barley__cereal_flea_beetle",
+      "pest__barley__cereal_fly",
+      "pest__barley__cereal_leaf_beetle",
+      "pest__barley__stem_fly",
+      "pest__barley__swedish_fly",
+      "pest__barley__thrips",
+      "pest__buckwheat",
+      "pest__buckwheat__aphid",
+      "pest__buckwheat__buckwheat_flea_beetle",
+      "pest__buckwheat__cutworm",
+      "pest__buckwheat__plant_bug",
+      "pest__cabbage__cabbage_moth",
+      "pest__cabbage__cabbage_root_fly",
+      "pest__cabbage__diamondback_moth",
+      "pest__oat__aphid",
+      "pest__oat__cereal_flea_beetle",
+      "pest__oat__cereal_leaf_beetle",
+      "pest__oat__hessian_fly",
+      "pest__oat__stem_fly",
+      "pest__oat__swedish_fly",
+      "pest__oat__thrips",
+      "pest__pea",
+      "pest__pea__nodule_weevil",
+      "pest__potato",
+      "pest__potato__colorado_potato_beetle",
+      "pest__rapeseed__crucifer_flea_beetle",
+      "pest__soybean__soybean_leaf_beetle",
+      "pest__sugar_beet__beet_weevil",
+      "pest__sunflower__meadow_moth",
+      "pest__sunflower__sunflower_moth",
+      "pest__wheat__cereal_ground_beetle",
+      "pest__wheat__thrips",
+      "pest__wheat__wheat_fly",
+      "pest__wheat__wheat_stem_sawfly",
+      "weed__borage",
+      "weed__canadian_fleabane",
+      "weed__common_cocklebur",
+      "weed__common_groundsel",
+      "weed__common_mallow",
+      "weed__ladys_thumb",
+      "weed__leafy_spurge",
+      "weed__pale_persicaria",
+      "weed__sun_spurge",
+      "weed__tufted_vetch"
+    ]
+  },
+  "distribution": {
+    "crop_tv_distance": {
+      "train_val": 0.4529,
+      "train_test": 0.5307,
+      "val_test": 0.5217
+    },
+    "kind_shares": {
+      "train": {
+        "pest": 0.129923,
+        "damage": 0.056722,
+        "crop": 0.630657,
+        "weed": 0.170672,
+        "disease": 0.012026
+      },
+      "val": {
+        "crop": 0.488777,
+        "weed": 0.231554,
+        "pest": 0.149027,
+        "damage": 0.062573,
+        "disease": 0.068069
+      },
+      "test": {
+        "crop": 0.253589,
+        "damage": 0.147013,
+        "weed": 0.431477,
+        "pest": 0.103191,
+        "disease": 0.064731
+      }
+    }
+  },
+  "reproducibility": {
+    "seed": 42,
+    "assignment_sha256": "1a4cf9b537b89c0ca32accc400865e39f335fec01e018251597abf2675ab89e4",
+    "note": "при том же манифесте, seed и методе разбиение совпадает до байта"
+  },
+  "runtime_seconds": 1.608
+}
