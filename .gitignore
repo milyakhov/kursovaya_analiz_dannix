@@ -2,6 +2,7 @@
 # Ноутбук исполняется обычным Jupyter, отчёт приложен готовым PDF.
 tools/
 reports/kursovaya.typ
+reports/kursovaya.docx
 
 # Материалы, не относящиеся к работе (пример разбиений со Школы 21).
 validation.ipynb
