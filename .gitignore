@@ -8,7 +8,13 @@ reports/kursovaya.docx
 validation.ipynb
 
 # Временная сборка отчёта (подменяется на reports/kursovaya.pdf).
-reports/kursovaya_new.pdf
+reports/kursovaya_build.pdf
+
+# Материалы задания на доработку: в репозиторий не входят.
+dorabotka/
+
+# Журнал запуска разбиения: время, пути и имя машины в репозиторий не попадают.
+out_split/run.log
 
 # Окружение и временные файлы.
 venv/

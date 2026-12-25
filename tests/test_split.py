@@ -14,6 +14,7 @@ from __future__ import annotations
 import csv
 import json
 import random
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -243,6 +244,39 @@ class SplitTests(unittest.TestCase):
         """Отсутствующий файл — понятная ошибка, а не трассировка."""
         with self.assertRaises(SystemExit):
             split_module.main(["--manifest", str(WORK / "нет_такого.csv")])
+
+
+    def test_classes_documented_with_reasons(self):
+        """У каждого класса в отчёте: либо объекты во всех выборках, либо причина."""
+        _, report = run_split(self.manifest, self.out("classes"))
+        coverage = report["class_coverage"]
+        self.assertEqual(coverage["total"], len(coverage["classes"]))
+        self.assertEqual(coverage["covered"] + coverage["not_covered"], coverage["total"])
+        for item in coverage["classes"]:
+            if item["covered"]:
+                self.assertIsNone(item["reason"])
+                for split in ("train", "val", "test"):
+                    self.assertGreater(item[split]["objects"], 0, item["class"])
+            else:
+                self.assertIsNotNone(item["reason"], item["class"])
+                self.assertIn(item["reason"]["code"], split_module.REASON_LABELS)
+        rare = next(item for item in coverage["classes"] if item["class"] == "crop__rare_one")
+        self.assertFalse(rare["covered"])
+        self.assertEqual(rare["reason"]["code"], "too_few_units")
+        self.assertEqual(sum(coverage["reasons"].values()), coverage["not_covered"])
+
+    def test_report_has_no_runtime_or_paths(self):
+        """В отчёте нет времени, машины и путей: они уходят в журнал запуска."""
+        out = self.out("runtime")
+        _, report = run_split(self.manifest, out)
+        blob = json.dumps(report, ensure_ascii=False)
+        self.assertNotIn("DESKTOP", blob)
+        self.assertNotIn("run.log", blob)
+        self.assertIsNone(re.search(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}", blob), blob[:200])
+        self.assertIsNone(re.search(r"[A-Za-z]:\\", blob))
+        log = (out / "run.log").read_text(encoding="utf-8")
+        self.assertIn("запуск:", log)
+        self.assertIn(report["manifest"]["sha256"], log)
 
 
 if __name__ == "__main__":

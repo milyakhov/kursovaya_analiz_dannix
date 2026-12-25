@@ -44,6 +44,21 @@ COVERAGE_WEIGHT = 10.0
 # Сколько проходов локального поиска делать без улучшения, прежде чем остановиться.
 PATIENCE = 2
 MAX_PASSES = 60
+# Вес одной непокрытой болезни (класса) в целевой функции, в процентных пунктах.
+# Классы — не обязательное требование задания, а цель «покрыть как можно больше»,
+# поэтому они весят вдвое меньше культур.
+CLASS_COVERAGE_WEIGHT = 5.0
+# Штраф за выход максимального отклонения за допуск, в единицах оценки на 1 п. п.
+# Большой вес делает допуск жёстким ограничением: лучше не покрыть редкий класс,
+# чем выйти за допуск.
+EXCESS_WEIGHT = 100.0
+# Вес потерянного уже покрытого класса: пока класс нельзя терять, покрытие
+# классов может только расти.
+KEEP_WEIGHT = 1000.0
+# Сколько проходов делает быстрый поиск при проверке покрытия одного класса.
+REFINE_PASSES = 12
+# Сколько троек «выезд в train, выезд в val, выезд в test» перебираем для класса.
+MAX_PAIRS = 4
 
 
 # --------------------------------------------------------------------------
@@ -61,6 +76,8 @@ class Unit:
     crops: dict = field(default_factory=dict)
     kinds: dict = field(default_factory=dict)
     classes: set = field(default_factory=set)
+    class_counts: dict = field(default_factory=dict)
+    class_images: dict = field(default_factory=dict)
     date: str = ""
 
     @property
@@ -132,6 +149,8 @@ def read_manifest(
 
             klass = row.get(class_field, "") or ""
             unit.classes.add(klass)
+            unit.class_counts[klass] = unit.class_counts.get(klass, 0) + 1
+            unit.class_images.setdefault(klass, set()).add(image)
             classes.add(klass)
 
             if not unit.date:
@@ -291,11 +310,54 @@ def eligible_crops(units: list, min_units: int) -> dict[str, int]:
     return {crop: len(names) for crop, names in counts.items() if len(names) >= min_units}
 
 
-def objective(assign: dict, units: list, targets: dict, total: int, eligible: dict):
-    """Целевая функция: максимальное отклонение доли + штраф за непокрытые культуры."""
+def eligible_classes(units: list, min_units: int) -> dict[str, int]:
+    """Классы, которые в принципе можно покрыть.
+
+    Для покрытия нужен выезд в train, выезд в val и выезд в test, поэтому класс,
+    размеченный в одном-двух выездах, покрыть нельзя, сколько выезды ни
+    переставляй. Такие классы попадают в отчёт с причиной «мало выездов».
+    """
+    counts: dict[str, set] = defaultdict(set)
+    for unit in units:
+        for klass in unit.class_counts:
+            counts[klass].add(unit.name)
+    return {klass: len(names) for klass, names in counts.items() if len(names) >= min_units}
+
+
+def present_classes(assign: dict, units: list, names) -> dict:
+    """В каких выборках встречается каждый класс из names."""
+    present = {split: set() for split in SPLITS}
+    wanted = set(names)
+    for unit in units:
+        hit = wanted.intersection(unit.class_counts)
+        if hit:
+            present[assign[unit.name]] |= hit
+    return present
+
+
+def covered_classes(assign: dict, units: list, names) -> set:
+    """Классы из names, которые уже присутствуют во всех трёх выборках."""
+    present = present_classes(assign, units, names)
+    return {
+        klass
+        for klass in names
+        if all(klass in present[split] for split in SPLITS)
+    }
+
+
+def objective(assign: dict, units: list, targets: dict, total: int, eligible: dict,
+              eligible_classes: dict | None = None, tolerance_pp: float = 3.0,
+              keep_classes=None, strict_tolerance: bool = False):
+    """Целевая функция разбиения.
+
+    Порядок важности задан весами: сначала допуск по долям (жёсткое требование
+    задания), затем обязательные культуры, затем «покрыть как можно больше
+    классов» и только потом — меньшее отклонение внутри допуска.
+    """
     rows = row_counts(assign, units)
     deviations = {split: 100.0 * (rows[split] / total - targets[split]) for split in SPLITS}
     max_deviation = max(abs(value) for value in deviations.values())
+    excess = max(0.0, max_deviation - tolerance_pp) if strict_tolerance else 0.0
 
     present = split_crops(assign, units)
     uncovered = [
@@ -303,19 +365,46 @@ def objective(assign: dict, units: list, targets: dict, total: int, eligible: di
         for crop in eligible
         if crop not in present["val"] or crop not in present["test"]
     ]
-    score = max_deviation + COVERAGE_WEIGHT * len(uncovered)
+
+    watched = set(eligible_classes or ()) | set(keep_classes or ())
+    uncovered_classes = []
+    kept_violations = 0
+    if watched:
+        class_present = present_classes(assign, units, watched)
+        uncovered_classes = sorted(
+            klass
+            for klass in watched
+            if not all(klass in class_present[split] for split in SPLITS)
+        )
+        if keep_classes:
+            kept_violations = sum(1 for klass in keep_classes if klass in uncovered_classes)
+
+    score = (
+        EXCESS_WEIGHT * excess
+        + COVERAGE_WEIGHT * len(uncovered)
+        + CLASS_COVERAGE_WEIGHT * len(uncovered_classes)
+        + KEEP_WEIGHT * kept_violations
+        + max_deviation
+    )
     return score, max_deviation, deviations, rows, uncovered
 
 
 def optimize(assign: dict, units: list, targets: dict, total: int, eligible: dict,
+             eligible_classes: dict | None = None, tolerance_pp: float = 3.0,
+             keep_classes=None, strict_tolerance: bool = False,
              verbose: bool = False) -> dict:
-    """Локальный поиск: переносы и обмены выездов, уменьшающие отклонение долей.
+    """Локальный поиск: переносы и обмены выездов.
 
-    Побочный эффект оптимизации — покрытие обязательных культур: за него в
-    целевой функции отвечает штраф.
+    Побочный эффект оптимизации — покрытие обязательных культур и как можно
+    большего числа классов: за них отвечает штраф в целевой функции.
     """
+    def score_of(candidate: dict) -> float:
+        return objective(candidate, units, targets, total, eligible,
+                         eligible_classes, tolerance_pp, keep_classes,
+                         strict_tolerance)[0]
+
     best = dict(assign)
-    best_score = objective(best, units, targets, total, eligible)[0]
+    best_score = score_of(best)
     stale = 0
 
     for step in range(MAX_PASSES):
@@ -328,7 +417,7 @@ def optimize(assign: dict, units: list, targets: dict, total: int, eligible: dic
                 if candidate == current:
                     continue
                 best[unit.name] = candidate
-                score = objective(best, units, targets, total, eligible)[0]
+                score = score_of(best)
                 if score < best_score - 1e-9:
                     best_score, current, improved = score, candidate, True
                 else:
@@ -341,7 +430,7 @@ def optimize(assign: dict, units: list, targets: dict, total: int, eligible: dic
                 if left == right:
                     continue
                 best[first.name], best[second.name] = right, left
-                score = objective(best, units, targets, total, eligible)[0]
+                score = score_of(best)
                 if score < best_score - 1e-9:
                     best_score, improved = score, True
                 else:
@@ -360,9 +449,318 @@ def optimize(assign: dict, units: list, targets: dict, total: int, eligible: dic
     return best
 
 
+def greedy_fill(units: list, targets: dict, total: int, fixed: dict) -> dict:
+    """Разложить выезды: фиксированные — как задано, остальные — жадно по дефициту."""
+    by_name = {unit.name: unit for unit in units}
+    rows = {split: 0 for split in SPLITS}
+    for name, split in fixed.items():
+        rows[split] += by_name[name].objects
+    assign = dict(fixed)
+    movables = sorted(
+        (unit for unit in units if unit.name not in fixed),
+        key=lambda unit: (-unit.objects, unit.name),
+    )
+    for unit in movables:
+        best_split = max(
+            SPLITS, key=lambda split: (relative_deficit(rows, targets, total, split), split)
+        )
+        assign[unit.name] = best_split
+        rows[best_split] += unit.objects
+    return assign
+
+
+def refine(assign: dict, units: list, targets: dict, total: int, eligible: dict,
+           eligible_classes=None, tolerance_pp: float = 3.0, keep_classes=None,
+           strict_tolerance: bool = True, fixed=(), passes: int = REFINE_PASSES) -> dict:
+    """Быстрый локальный поиск только переносами: фиксированные выезды не двигаем."""
+    hold = set(fixed)
+
+    def score_of(candidate: dict) -> float:
+        return objective(candidate, units, targets, total, eligible,
+                         eligible_classes, tolerance_pp, keep_classes,
+                         strict_tolerance)[0]
+
+    best = dict(assign)
+    best_score = score_of(best)
+    for _ in range(passes):
+        improved = False
+        for unit in units:
+            if unit.name in hold:
+                continue
+            current = best[unit.name]
+            for candidate in SPLITS:
+                if candidate == current:
+                    continue
+                best[unit.name] = candidate
+                score = score_of(best)
+                if score < best_score - 1e-9:
+                    best_score, current, improved = score, candidate, True
+                else:
+                    best[unit.name] = current
+        if not improved:
+            break
+    return best
+
+
+def cover_class(units: list, targets: dict, total: int, eligible: dict,
+                eligible_classes: dict, klass: str, tolerance_pp: float,
+                keep_classes=None, max_pairs: int = MAX_PAIRS, passes: int = REFINE_PASSES):
+    """Попробовать покрыть один класс, не выходя за допуск.
+
+    Перебираем тройки «выезд класса в val, выезд класса в test, выезд класса в
+    train»: фиксированные выезды гарантируют, что класс окажется во всех трёх
+    выборках. Остальные выезды раскладываем жадно и подправляем переносами.
+    Возвращаем лучший найденный вариант: (assign, max_deviation, feasible).
+    Отклонение — наименьшее из найденных, то есть для больших таблиц это оценка,
+    а не доказанный минимум.
+    """
+    class_units = sorted(
+        (unit for unit in units if klass in unit.class_counts),
+        key=lambda unit: (unit.objects, unit.name),
+    )
+    if len(class_units) < 3:
+        return None, float("inf"), False
+
+    candidates = class_units[:2]
+    if class_units[-1].name not in {unit.name for unit in candidates}:
+        candidates.append(class_units[-1])
+    triples = [
+        (first, second, third)
+        for first in candidates
+        for second in candidates
+        for third in candidates
+        if len({first.name, second.name, third.name}) == 3
+    ]
+
+    best_assign, best_deviation = None, float("inf")
+    for val_unit, test_unit, train_unit in triples[:max_pairs]:
+        fixed = {
+            val_unit.name: "val",
+            test_unit.name: "test",
+            train_unit.name: "train",
+        }
+        attempt = greedy_fill(units, targets, total, fixed)
+        attempt = refine(attempt, units, targets, total, eligible, eligible_classes,
+                         tolerance_pp, keep_classes, strict_tolerance=True,
+                         fixed=fixed, passes=passes)
+        max_deviation = objective(attempt, units, targets, total, eligible,
+                                  eligible_classes, tolerance_pp,
+                                  strict_tolerance=True)[1]
+        if max_deviation < best_deviation:
+            best_assign, best_deviation = attempt, max_deviation
+        if max_deviation <= tolerance_pp + 1e-9:
+            return attempt, max_deviation, True
+    return best_assign, best_deviation, False
+
+
+def cover_extra(assign: dict, units: list, targets: dict, total: int, eligible: dict,
+                eligible_classes: dict, tolerance_pp: float, verbose: bool = False) -> dict:
+    """Дожать покрытие редких классов направленным поиском.
+
+    Класс считается покрытым, если найден вариант в пределах допуска, где он есть
+    во всех трёх выборках и не потеряны уже покрытые классы.
+    """
+    best = dict(assign)
+    for _ in range(3):
+        class_present = present_classes(best, units, set(eligible_classes))
+        covered = {
+            klass
+            for klass in eligible_classes
+            if all(klass in class_present[split] for split in SPLITS)
+        }
+        uncovered = [klass for klass in eligible_classes if klass not in covered]
+        improved = False
+        for klass in uncovered:
+            attempt, deviation, feasible = cover_class(
+                units, targets, total, eligible, eligible_classes, klass,
+                tolerance_pp, keep_classes=covered,
+            )
+            if attempt is None or not feasible:
+                continue
+            attempt_classes = present_classes(attempt, units, covered)
+            attempt_crops = split_crops(attempt, units)
+            keeps_classes = all(
+                all(klass in attempt_classes[split] for split in SPLITS) for klass in covered
+            )
+            keeps_crops = all(
+                crop in attempt_crops["val"] and crop in attempt_crops["test"]
+                for crop in eligible
+            )
+            if not (keeps_classes and keeps_crops):
+                continue
+            best = attempt
+            improved = True
+            if verbose:
+                print(f"  покрыт класс {klass} (отклонение {deviation:.3f} п.п.)", flush=True)
+            break
+        if not improved:
+            break
+    return best
+
+
+def class_stats(assign: dict, units: list) -> dict:
+    """По каждому классу: объекты, кадры и выезды в каждой выборке."""
+    stats: dict = {}
+    for unit in units:
+        split = assign[unit.name]
+        for klass, count in unit.class_counts.items():
+            item = stats.setdefault(
+                klass,
+                {
+                    "objects": {name: 0 for name in SPLITS},
+                    "images": {name: set() for name in SPLITS},
+                    "units": {name: set() for name in SPLITS},
+                },
+            )
+            item["objects"][split] += count
+            item["units"][split].add(unit.name)
+            item["images"][split] |= unit.class_images.get(klass, set())
+    return stats
+
+
+def _split_stats(item: dict, split: str) -> dict:
+    """Сколько объектов, кадров и выездов даёт класс в одной выборке."""
+    return {
+        "objects": item["objects"][split],
+        "images": len(item["images"][split]),
+        "units": len(item["units"][split]),
+    }
+
+
+def class_coverage(assign: dict, units: list, targets: dict, total: int, eligible: dict,
+                   eligible_classes: dict, tolerance_pp: float, min_units: int) -> list:
+    """Таблица покрытия всех классов с причиной для каждого непокрытого.
+
+    Причины проверяются по порядку: сначала «мало выездов» — класс физически
+    нельзя покрыть, потому что для покрытия нужны выезды в train, val и test;
+    затем «конфликт» — класс покрывается сам по себе, но не вместе с уже
+    покрытыми классами; затем «мешает допуск» — класс покрывается только с
+    отклонением долей больше допуска; иначе «не найдено».
+    """
+    stats = class_stats(assign, units)
+    class_present = present_classes(assign, units, set(eligible_classes))
+    covered = {
+        klass
+        for klass in eligible_classes
+        if all(klass in class_present[split] for split in SPLITS)
+    }
+
+    table = []
+    for klass in sorted(stats):
+        item = stats[klass]
+        class_units = set().union(*item["units"].values())
+        entry = {
+            "class": klass,
+            "objects": sum(item["objects"].values()),
+            "independent_units": len(class_units),
+            "train": _split_stats(item, "train"),
+            "val": _split_stats(item, "val"),
+            "test": _split_stats(item, "test"),
+        }
+        is_covered = all(item["objects"][split] > 0 for split in SPLITS)
+        entry["covered"] = is_covered
+        entry["reason"] = None
+        if is_covered:
+            table.append(entry)
+            continue
+
+        if len(class_units) < min_units:
+            entry["reason"] = {
+                "code": "too_few_units",
+                "text": REASON_LABELS["too_few_units"],
+                "units": len(class_units),
+            }
+            table.append(entry)
+            continue
+
+        attempt, deviation, feasible = cover_class(
+            units, targets, total, eligible, eligible_classes, klass,
+            tolerance_pp, keep_classes=covered,
+        )
+        kept_ok = False
+        if attempt is not None:
+            attempt_present = present_classes(attempt, units, covered)
+            kept_ok = all(
+                all(k in attempt_present[split] for split in SPLITS) for k in covered
+            )
+        if feasible and not kept_ok:
+            entry["reason"] = {
+                "code": "conflict",
+                "text": REASON_LABELS["conflict"],
+                "note": CONFLICT_NOTE,
+                "best_deviation_pp": round(deviation, 3),
+            }
+        elif feasible:
+            entry["reason"] = {
+                "code": "not_found",
+                "text": "вариант в пределах допуска найден, но он не улучшил разбиение",
+                "best_deviation_pp": round(deviation, 3),
+            }
+        elif deviation < float("inf"):
+            entry["reason"] = {
+                "code": "tolerance",
+                "text": REASON_LABELS["tolerance"],
+                "note": TOLERANCE_NOTE,
+                "best_deviation_pp": round(deviation, 3),
+            }
+        else:
+            entry["reason"] = {"code": "not_found", "text": REASON_LABELS["not_found"]}
+        table.append(entry)
+    return table
+
+
+def write_run_log(path: Path, args: argparse.Namespace, dataset: Dataset, report: dict,
+                  runtime: float) -> None:
+    """Журнал запуска: время, пути, машина, длительность.
+
+    В split_report.json этих сведений нет: иначе отчёт не совпадал бы при повторе.
+    """
+    import platform
+
+    method = args.method
+    if args.optimize and args.method != "date":
+        method += " + локальный поиск"
+    lines = [
+        f"запуск: {datetime.now(timezone.utc).isoformat(timespec='seconds')}",
+        f"машина: {platform.node()}",
+        f"манифест: {args.manifest.resolve()}",
+        f"манифест sha256: {report['manifest']['sha256']}",
+        f"куда: {args.out_dir.resolve()}",
+        f"метод: {method}",
+        f"доли: train {1.0 - args.val_size - args.test_size:.4f}, "
+        f"val {args.val_size:.4f}, test {args.test_size:.4f}",
+        f"допуск, п.п.: {args.tolerance_pp}",
+        f"seed: {args.seed}",
+        f"объектов: {dataset.objects}, выездов: {len(dataset.units)}, кадров: {dataset.images}",
+        f"максимальное отклонение, п.п.: {report['checks']['max_deviation_pp']}",
+        f"покрыто классов: {report['class_coverage']['covered']} "
+        f"из {report['class_coverage']['total']}",
+        f"время, с: {runtime:.1f}",
+    ]
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
 # --------------------------------------------------------------------------
 # проверки и отчёт
 # --------------------------------------------------------------------------
+
+# Человеческие названия причин непокрытия — одни и те же в отчёте и в печати.
+# Пояснения к причинам, где вывод получен направленным поиском, а не перебором.
+CONFLICT_NOTE = (
+    "по результатам направленного поиска: вариант, покрывающий класс, найден, "
+    "но в нём теряются уже покрытые классы"
+)
+TOLERANCE_NOTE = (
+    "наименьшее найденное отклонение среди делений, где класс покрыт: для больших "
+    "таблиц это оценка, а не доказанный минимум"
+)
+
+REASON_LABELS = {
+    "too_few_units": "мало выездов: для покрытия нужны выезды в train, val и test",
+    "conflict": "конфликт: класс покрывается сам по себе, но не вместе с уже покрытыми",
+    "tolerance": "мешает допуск: класс покрывается только с отклонением больше допуска",
+    "not_found": "решение не найдено за отведённое число шагов поиска",
+}
 
 
 def check_leakage(assign: dict, units: list) -> tuple[int, int]:
@@ -400,12 +798,12 @@ def build_report(
     eligible: dict,
     args: argparse.Namespace,
     manifest: Path,
-    runtime: float,
 ) -> dict:
     units = dataset.units
     total = dataset.objects
+    classes = eligible_classes(units, args.min_class_units)
     _, max_deviation, deviations, rows, uncovered = objective(
-        assign, units, targets, total, eligible
+        assign, units, targets, total, eligible, classes, args.tolerance_pp
     )
     unit_leaks, image_leaks = check_leakage(assign, units)
 
@@ -443,15 +841,6 @@ def build_report(
             }
         )
 
-    classes_present = {split: set() for split in SPLITS}
-    for unit in units:
-        classes_present[assign[unit.name]] |= unit.classes
-    classes_missing = sorted(
-        klass
-        for klass in {k for unit in units for k in unit.classes}
-        if klass not in classes_present["val"] or klass not in classes_present["test"]
-    )
-
     crop_shares = {}
     kind_shares = {}
     for split in SPLITS:
@@ -469,6 +858,14 @@ def build_report(
         }
 
     digest = assignment_digest(assign)
+    class_table = class_coverage(
+        assign, units, targets, total, eligible, classes, args.tolerance_pp,
+        args.min_class_units,
+    )
+    class_reasons: dict = defaultdict(int)
+    for entry in class_table:
+        if entry["reason"]:
+            class_reasons[entry["reason"]["code"]] += 1
     checks = {
         "units_assigned_exactly_once": len(assign) == len(units),
         "unit_leakage": unit_leaks,
@@ -480,12 +877,15 @@ def build_report(
         "eligible_crops": len(eligible),
         "eligible_crops_covered": len(eligible) - len(uncovered),
         "crop_coverage_ok": not uncovered,
+        "classes_total": len(class_table),
+        "classes_covered": sum(1 for entry in class_table if entry["covered"]),
+        "class_reasons": dict(sorted(class_reasons.items())),
     }
 
     return {
-        "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "manifest": {
             "path": manifest.name,
+            "sha256": hashlib.sha256(manifest.read_bytes()).hexdigest(),
             "objects": dataset.objects,
             "units": len(units),
             "images": dataset.images,
@@ -500,6 +900,8 @@ def build_report(
             "train_size": round(targets["train"], 6),
             "seed": args.seed,
             "min_crop_units": args.min_crop_units,
+            "min_class_units": args.min_class_units,
+            "cover_classes": bool(args.cover_classes),
         },
         "splits": splits_report,
         "checks": checks,
@@ -510,9 +912,13 @@ def build_report(
             "covered_in_test": len([c for c in eligible if c in present["test"]]),
             "not_covered": coverage_missing,
         },
-        "object_classes": {
-            "total": dataset.classes,
-            "missing_from_val_or_test": classes_missing,
+        "class_coverage": {
+            "min_units": args.min_class_units,
+            "total": len(class_table),
+            "covered": sum(1 for entry in class_table if entry["covered"]),
+            "not_covered": sum(1 for entry in class_table if not entry["covered"]),
+            "reasons": dict(sorted(class_reasons.items())),
+            "classes": class_table,
         },
         "distribution": {
             "crop_tv_distance": {
@@ -527,7 +933,6 @@ def build_report(
             "assignment_sha256": digest,
             "note": "при том же манифесте, seed и методе разбиение совпадает до байта",
         },
-        "runtime_seconds": round(runtime, 3),
     }
 
 
@@ -568,6 +973,13 @@ def print_summary(report: dict, method_label: str) -> None:
         f"  культур из {checks['eligible_crops']} обязательных покрыто: "
         f"{checks['eligible_crops_covered']}"
     )
+    coverage = report["class_coverage"]
+    print(
+        f"  классов всего {coverage['total']}, во всех выборках {coverage['covered']}, "
+        f"не покрыто {coverage['not_covered']}"
+    )
+    for code, count in coverage["reasons"].items():
+        print(f"    {REASON_LABELS.get(code, code)}: {count}")
     print(
         f"  максимум отклонения {checks['max_deviation_pp']} п.п. "
         f"(допуск {checks['tolerance_pp']}) — "
@@ -591,13 +1003,22 @@ def run_once(dataset: Dataset, args: argparse.Namespace, method: str, use_optimi
     }
     total = dataset.objects
     eligible = eligible_crops(dataset.units, args.min_crop_units)
+    classes = eligible_classes(dataset.units, args.min_class_units)
 
     assign = make_assignment(method, dataset.units, targets, args.seed)
     if use_optimizer and method != "date":
-        assign = optimize(assign, dataset.units, targets, total, eligible, verbose=verbose)
+        assign = optimize(assign, dataset.units, targets, total, eligible,
+                          verbose=verbose)
+        kept = covered_classes(assign, dataset.units, classes)
+        assign = optimize(assign, dataset.units, targets, total, eligible,
+                          classes, args.tolerance_pp, keep_classes=kept,
+                          strict_tolerance=True, verbose=verbose)
+        if args.cover_classes:
+            assign = cover_extra(assign, dataset.units, targets, total, eligible,
+                                 classes, args.tolerance_pp, verbose=verbose)
 
     _, max_deviation, deviations, rows, uncovered = objective(
-        assign, dataset.units, targets, total, eligible
+        assign, dataset.units, targets, total, eligible, classes, args.tolerance_pp
     )
     unit_leaks, image_leaks = check_leakage(assign, dataset.units)
     return {
@@ -695,6 +1116,10 @@ def parse_args(argv=None) -> argparse.Namespace:
                         help="выключить локальный поиск (базовое разбиение как есть)")
     parser.add_argument("--min-crop-units", type=int, default=3,
                         help="с какого числа выездов культура обязана быть в val и test")
+    parser.add_argument("--min-class-units", type=int, default=3,
+                        help="с какого числа выездов класс попадает в цели покрытия")
+    parser.add_argument("--no-cover-classes", dest="cover_classes", action="store_false",
+                        help="не дожимать покрытие редких классов направленным поиском")
     parser.add_argument("--tolerance-pp", type=float, default=3.0,
                         help="допустимое отклонение доли, процентных пунктов")
     parser.add_argument("--compare", action="store_true",
@@ -703,7 +1128,7 @@ def parse_args(argv=None) -> argparse.Namespace:
                         help="вернуть код 1, если проверки не выполнены")
     parser.add_argument("--quiet", action="store_true", help="меньше печати")
     parser.add_argument("--verbose", action="store_true", help="печатать проходы поиска")
-    parser.set_defaults(optimize=True)
+    parser.set_defaults(optimize=True, cover_classes=True)
     return parser.parse_args(argv)
 
 
@@ -733,25 +1158,35 @@ def main(argv=None) -> int:
         "test": args.test_size,
     }
     eligible = eligible_crops(dataset.units, args.min_crop_units)
+    classes = eligible_classes(dataset.units, args.min_class_units)
     assign = make_assignment(args.method, dataset.units, targets, args.seed)
     if args.optimize and args.method != "date":
         assign = optimize(assign, dataset.units, targets, dataset.objects, eligible,
                           verbose=args.verbose)
+        kept = covered_classes(assign, dataset.units, classes)
+        assign = optimize(assign, dataset.units, targets, dataset.objects, eligible,
+                          classes, args.tolerance_pp, keep_classes=kept,
+                          strict_tolerance=True, verbose=args.verbose)
+        if args.cover_classes:
+            assign = cover_extra(assign, dataset.units, targets, dataset.objects, eligible,
+                                 classes, args.tolerance_pp, verbose=args.verbose)
 
     runtime = time.perf_counter() - started
-    report = build_report(dataset, assign, targets, eligible, args, args.manifest, runtime)
+    report = build_report(dataset, assign, targets, eligible, args, args.manifest)
 
     report_path = args.out_dir / "split_report.json"
     report_path.write_text(
         json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
     write_assignments(args.out_dir / "split_assignments.csv", dataset, assign)
+    write_run_log(args.out_dir / "run.log", args, dataset, report, runtime)
 
     if not args.quiet:
         label = args.method + (" + локальный поиск" if args.optimize and args.method != "date" else "")
         print_summary(report, label)
         print(f"\nОтчёт: {report_path}")
         print(f"Назначения выездов: {args.out_dir / 'split_assignments.csv'}")
+        print(f"Журнал запуска: {args.out_dir / 'run.log'}")
 
     if args.strict:
         checks = report["checks"]

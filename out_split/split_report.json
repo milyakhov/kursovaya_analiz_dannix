@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-24T18:42:25+00:00",
   "manifest": {
     "path": "examples_manifest.csv",
+    "sha256": "3ddd4a4da871f9e5cf18837d9217276358c3b3c3a4d88992eb5706459678a2e6",
     "objects": 246150,
     "units": 87,
     "images": 1150,
@@ -15,32 +15,34 @@
     "test_size": 0.15,
     "train_size": 0.7,
     "seed": 42,
-    "min_crop_units": 3
+    "min_crop_units": 3,
+    "min_class_units": 3,
+    "cover_classes": true
   },
   "splits": {
     "train": {
-      "units": 56,
-      "images": 753,
-      "objects": 172295,
-      "share": 0.699959,
+      "units": 47,
+      "images": 719,
+      "objects": 172301,
+      "share": 0.699984,
       "target": 0.7,
-      "deviation_pp": -0.004
+      "deviation_pp": -0.002
     },
     "val": {
-      "units": 15,
-      "images": 219,
-      "objects": 36933,
-      "share": 0.150043,
-      "target": 0.15,
-      "deviation_pp": 0.004
-    },
-    "test": {
-      "units": 16,
-      "images": 178,
+      "units": 19,
+      "images": 226,
       "objects": 36922,
       "share": 0.149998,
       "target": 0.15,
       "deviation_pp": -0.0
+    },
+    "test": {
+      "units": 21,
+      "images": 205,
+      "objects": 36927,
+      "share": 0.150018,
+      "target": 0.15,
+      "deviation_pp": 0.002
     }
   },
   "checks": {
@@ -49,11 +51,17 @@
     "image_leakage": 0,
     "object_leakage": 0,
     "tolerance_pp": 3.0,
-    "max_deviation_pp": 0.004,
+    "max_deviation_pp": 0.002,
     "within_tolerance": true,
     "eligible_crops": 59,
     "eligible_crops_covered": 59,
-    "crop_coverage_ok": true
+    "crop_coverage_ok": true,
+    "classes_total": 172,
+    "classes_covered": 90,
+    "class_reasons": {
+      "conflict": 3,
+      "too_few_units": 79
+    }
   },
   "crop_coverage": {
     "min_units": 3,
@@ -66,7 +74,7 @@
         "units": 2,
         "objects": 106,
         "in_val": false,
-        "in_test": true,
+        "in_test": false,
         "reason": "встречается только в 2 выезд(ах), меньше порога 3"
       },
       {
@@ -98,7 +106,7 @@
         "units": 2,
         "objects": 6,
         "in_val": false,
-        "in_test": true,
+        "in_test": false,
         "reason": "встречается только в 2 выезд(ах), меньше порога 3"
       },
       {
@@ -145,8 +153,8 @@
         "crop": "maize",
         "units": 1,
         "objects": 68,
-        "in_val": false,
-        "in_test": true,
+        "in_val": true,
+        "in_test": false,
         "reason": "встречается только в 1 выезд(ах), меньше порога 3"
       },
       {
@@ -162,7 +170,7 @@
         "units": 1,
         "objects": 3,
         "in_val": false,
-        "in_test": false,
+        "in_test": true,
         "reason": "встречается только в 1 выезд(ах), меньше порога 3"
       },
       {
@@ -177,8 +185,8 @@
         "crop": "sun_spurge",
         "units": 1,
         "objects": 2,
-        "in_val": false,
-        "in_test": true,
+        "in_val": true,
+        "in_test": false,
         "reason": "встречается только в 1 выезд(ах), меньше порога 3"
       },
       {
@@ -194,134 +202,4171 @@
         "units": 2,
         "objects": 157,
         "in_val": true,
-        "in_test": true,
+        "in_test": false,
         "reason": "встречается только в 2 выезд(ах), меньше порога 3"
       }
     ]
   },
-  "object_classes": {
+  "class_coverage": {
+    "min_units": 3,
     "total": 172,
-    "missing_from_val_or_test": [
-      "crop__barley@grain_filling",
-      "crop__barley@heading_flowering",
-      "crop__barley@ripening",
-      "crop__barley@stem_elongation",
-      "crop__barley_spike",
-      "crop__buckwheat@branching_budding",
-      "crop__buckwheat@flowering",
-      "crop__buckwheat_seed_cluster",
-      "crop__cabbage@emergence_seedling",
-      "crop__maize@emergence",
-      "crop__oat@grain_filling",
-      "crop__oat@ripening",
-      "crop__oat@stem_elongation",
-      "crop__oat_panicle",
-      "crop__pea@pod_development",
-      "crop__pea@ripening",
-      "crop__pea@vegetative",
-      "crop__potato@flowering",
-      "crop__potato@vegetative_canopy",
-      "crop__rapeseed@budding",
-      "crop__rapeseed@flowering",
-      "crop__sunflower@emergence",
-      "crop__sunflower@flowering",
-      "crop__sunflower@ripening",
-      "crop__sunflower@seed_filling",
-      "crop__wheat@heading_flowering",
-      "crop__wheat@ripening",
-      "disease__buckwheat__bacterial_blight",
-      "disease__buckwheat__downy_mildew",
-      "disease__buckwheat__gray_mold",
-      "disease__buckwheat__phytophthora_blight",
-      "disease__cabbage__bacterial_soft_rot",
-      "disease__cabbage__black_rot",
-      "disease__pea",
-      "disease__pea__ascochyta_blight",
-      "disease__pea__rust",
-      "disease__potato",
-      "disease__sunflower",
-      "disease__sunflower__septoria_leaf_spot",
-      "pest__barley__aphid",
-      "pest__barley__cereal_flea_beetle",
-      "pest__barley__cereal_fly",
-      "pest__barley__cereal_leaf_beetle",
-      "pest__barley__stem_fly",
-      "pest__barley__swedish_fly",
-      "pest__barley__thrips",
-      "pest__buckwheat",
-      "pest__buckwheat__aphid",
-      "pest__buckwheat__buckwheat_flea_beetle",
-      "pest__buckwheat__cutworm",
-      "pest__buckwheat__plant_bug",
-      "pest__cabbage__cabbage_moth",
-      "pest__cabbage__cabbage_root_fly",
-      "pest__cabbage__diamondback_moth",
-      "pest__oat__aphid",
-      "pest__oat__cereal_flea_beetle",
-      "pest__oat__cereal_leaf_beetle",
-      "pest__oat__hessian_fly",
-      "pest__oat__stem_fly",
-      "pest__oat__swedish_fly",
-      "pest__oat__thrips",
-      "pest__pea",
-      "pest__pea__nodule_weevil",
-      "pest__potato",
-      "pest__potato__colorado_potato_beetle",
-      "pest__rapeseed__crucifer_flea_beetle",
-      "pest__soybean__soybean_leaf_beetle",
-      "pest__sugar_beet__beet_weevil",
-      "pest__sunflower__meadow_moth",
-      "pest__sunflower__sunflower_moth",
-      "pest__wheat__cereal_ground_beetle",
-      "pest__wheat__thrips",
-      "pest__wheat__wheat_fly",
-      "pest__wheat__wheat_stem_sawfly",
-      "weed__borage",
-      "weed__canadian_fleabane",
-      "weed__common_cocklebur",
-      "weed__common_groundsel",
-      "weed__common_mallow",
-      "weed__ladys_thumb",
-      "weed__leafy_spurge",
-      "weed__pale_persicaria",
-      "weed__sun_spurge",
-      "weed__tufted_vetch"
+    "covered": 90,
+    "not_covered": 82,
+    "reasons": {
+      "conflict": 3,
+      "too_few_units": 79
+    },
+    "classes": [
+      {
+        "class": "crop__barley@grain_filling",
+        "objects": 93,
+        "independent_units": 3,
+        "train": {
+          "objects": 78,
+          "images": 1,
+          "units": 1
+        },
+        "val": {
+          "objects": 13,
+          "images": 2,
+          "units": 1
+        },
+        "test": {
+          "objects": 2,
+          "images": 1,
+          "units": 1
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "crop__barley@heading_flowering",
+        "objects": 321,
+        "independent_units": 4,
+        "train": {
+          "objects": 311,
+          "images": 3,
+          "units": 2
+        },
+        "val": {
+          "objects": 8,
+          "images": 1,
+          "units": 1
+        },
+        "test": {
+          "objects": 2,
+          "images": 2,
+          "units": 1
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "crop__barley@ripening",
+        "objects": 329,
+        "independent_units": 2,
+        "train": {
+          "objects": 12,
+          "images": 1,
+          "units": 1
+        },
+        "val": {
+          "objects": 317,
+          "images": 2,
+          "units": 1
+        },
+        "test": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 2
+        }
+      },
+      {
+        "class": "crop__barley@stem_elongation",
+        "objects": 24,
+        "independent_units": 2,
+        "train": {
+          "objects": 24,
+          "images": 10,
+          "units": 2
+        },
+        "val": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "test": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 2
+        }
+      },
+      {
+        "class": "crop__barley_spike",
+        "objects": 106,
+        "independent_units": 2,
+        "train": {
+          "objects": 106,
+          "images": 4,
+          "units": 2
+        },
+        "val": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "test": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 2
+        }
+      },
+      {
+        "class": "crop__buckwheat@branching_budding",
+        "objects": 2247,
+        "independent_units": 3,
+        "train": {
+          "objects": 1086,
+          "images": 48,
+          "units": 1
+        },
+        "val": {
+          "objects": 141,
+          "images": 12,
+          "units": 1
+        },
+        "test": {
+          "objects": 1020,
+          "images": 40,
+          "units": 1
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "crop__buckwheat@emergence",
+        "objects": 66,
+        "independent_units": 3,
+        "train": {
+          "objects": 16,
+          "images": 11,
+          "units": 1
+        },
+        "val": {
+          "objects": 2,
+          "images": 1,
+          "units": 1
+        },
+        "test": {
+          "objects": 48,
+          "images": 15,
+          "units": 1
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "crop__buckwheat@flowering",
+        "objects": 456,
+        "independent_units": 2,
+        "train": {
+          "objects": 357,
+          "images": 50,
+          "units": 1
+        },
+        "val": {
+          "objects": 99,
+          "images": 12,
+          "units": 1
+        },
+        "test": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 2
+        }
+      },
+      {
+        "class": "crop__buckwheat@leaf_development",
+        "objects": 841,
+        "independent_units": 3,
+        "train": {
+          "objects": 147,
+          "images": 27,
+          "units": 1
+        },
+        "val": {
+          "objects": 3,
+          "images": 2,
+          "units": 1
+        },
+        "test": {
+          "objects": 691,
+          "images": 39,
+          "units": 1
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "crop__buckwheat_seed_cluster",
+        "objects": 1,
+        "independent_units": 1,
+        "train": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "val": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "test": {
+          "objects": 1,
+          "images": 1,
+          "units": 1
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 1
+        }
+      },
+      {
+        "class": "crop__cabbage@emergence_seedling",
+        "objects": 7,
+        "independent_units": 3,
+        "train": {
+          "objects": 5,
+          "images": 4,
+          "units": 1
+        },
+        "val": {
+          "objects": 1,
+          "images": 1,
+          "units": 1
+        },
+        "test": {
+          "objects": 1,
+          "images": 1,
+          "units": 1
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "crop__cabbage@head_forming",
+        "objects": 52,
+        "independent_units": 8,
+        "train": {
+          "objects": 33,
+          "images": 21,
+          "units": 6
+        },
+        "val": {
+          "objects": 18,
+          "images": 7,
+          "units": 1
+        },
+        "test": {
+          "objects": 1,
+          "images": 1,
+          "units": 1
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "crop__cabbage@head_mature",
+        "objects": 116,
+        "independent_units": 5,
+        "train": {
+          "objects": 9,
+          "images": 4,
+          "units": 2
+        },
+        "val": {
+          "objects": 96,
+          "images": 19,
+          "units": 2
+        },
+        "test": {
+          "objects": 11,
+          "images": 5,
+          "units": 1
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "crop__cabbage@vegetative_rosette",
+        "objects": 215,
+        "independent_units": 8,
+        "train": {
+          "objects": 179,
+          "images": 122,
+          "units": 5
+        },
+        "val": {
+          "objects": 5,
+          "images": 2,
+          "units": 1
+        },
+        "test": {
+          "objects": 31,
+          "images": 10,
+          "units": 2
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "crop__cabbage_head",
+        "objects": 731,
+        "independent_units": 6,
+        "train": {
+          "objects": 11,
+          "images": 6,
+          "units": 3
+        },
+        "val": {
+          "objects": 715,
+          "images": 20,
+          "units": 2
+        },
+        "test": {
+          "objects": 5,
+          "images": 5,
+          "units": 1
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "crop__cereal@emergence",
+        "objects": 41113,
+        "independent_units": 31,
+        "train": {
+          "objects": 34565,
+          "images": 214,
+          "units": 17
+        },
+        "val": {
+          "objects": 6130,
+          "images": 76,
+          "units": 7
+        },
+        "test": {
+          "objects": 418,
+          "images": 12,
+          "units": 7
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "crop__cereal@leaf_development",
+        "objects": 26883,
+        "independent_units": 21,
+        "train": {
+          "objects": 24431,
+          "images": 152,
+          "units": 13
+        },
+        "val": {
+          "objects": 1710,
+          "images": 34,
+          "units": 5
+        },
+        "test": {
+          "objects": 742,
+          "images": 14,
+          "units": 3
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "crop__cereal@tillering",
+        "objects": 4291,
+        "independent_units": 21,
+        "train": {
+          "objects": 1738,
+          "images": 82,
+          "units": 11
+        },
+        "val": {
+          "objects": 1307,
+          "images": 40,
+          "units": 5
+        },
+        "test": {
+          "objects": 1246,
+          "images": 29,
+          "units": 5
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "crop__maize@emergence",
+        "objects": 68,
+        "independent_units": 1,
+        "train": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "val": {
+          "objects": 68,
+          "images": 15,
+          "units": 1
+        },
+        "test": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 1
+        }
+      },
+      {
+        "class": "crop__oat@grain_filling",
+        "objects": 695,
+        "independent_units": 1,
+        "train": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "val": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "test": {
+          "objects": 695,
+          "images": 8,
+          "units": 1
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 1
+        }
+      },
+      {
+        "class": "crop__oat@heading_flowering",
+        "objects": 344,
+        "independent_units": 2,
+        "train": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "val": {
+          "objects": 328,
+          "images": 8,
+          "units": 1
+        },
+        "test": {
+          "objects": 16,
+          "images": 3,
+          "units": 1
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 2
+        }
+      },
+      {
+        "class": "crop__oat@ripening",
+        "objects": 185,
+        "independent_units": 1,
+        "train": {
+          "objects": 185,
+          "images": 2,
+          "units": 1
+        },
+        "val": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "test": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 1
+        }
+      },
+      {
+        "class": "crop__oat@stem_elongation",
+        "objects": 19,
+        "independent_units": 2,
+        "train": {
+          "objects": 1,
+          "images": 1,
+          "units": 1
+        },
+        "val": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "test": {
+          "objects": 18,
+          "images": 6,
+          "units": 1
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 2
+        }
+      },
+      {
+        "class": "crop__oat_panicle",
+        "objects": 1,
+        "independent_units": 1,
+        "train": {
+          "objects": 1,
+          "images": 1,
+          "units": 1
+        },
+        "val": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "test": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 1
+        }
+      },
+      {
+        "class": "crop__pea@emergence",
+        "objects": 6,
+        "independent_units": 3,
+        "train": {
+          "objects": 3,
+          "images": 3,
+          "units": 1
+        },
+        "val": {
+          "objects": 2,
+          "images": 2,
+          "units": 1
+        },
+        "test": {
+          "objects": 1,
+          "images": 1,
+          "units": 1
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "crop__pea@pod_development",
+        "objects": 2,
+        "independent_units": 1,
+        "train": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "val": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "test": {
+          "objects": 2,
+          "images": 1,
+          "units": 1
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 1
+        }
+      },
+      {
+        "class": "crop__pea@ripening",
+        "objects": 99,
+        "independent_units": 1,
+        "train": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "val": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "test": {
+          "objects": 99,
+          "images": 2,
+          "units": 1
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 1
+        }
+      },
+      {
+        "class": "crop__pea@vegetative",
+        "objects": 29,
+        "independent_units": 2,
+        "train": {
+          "objects": 29,
+          "images": 5,
+          "units": 2
+        },
+        "val": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "test": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 2
+        }
+      },
+      {
+        "class": "crop__potato@emergence",
+        "objects": 59,
+        "independent_units": 3,
+        "train": {
+          "objects": 54,
+          "images": 7,
+          "units": 1
+        },
+        "val": {
+          "objects": 1,
+          "images": 1,
+          "units": 1
+        },
+        "test": {
+          "objects": 4,
+          "images": 3,
+          "units": 1
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "crop__potato@flowering",
+        "objects": 2,
+        "independent_units": 1,
+        "train": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "val": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "test": {
+          "objects": 2,
+          "images": 2,
+          "units": 1
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 1
+        }
+      },
+      {
+        "class": "crop__potato@vegetative_canopy",
+        "objects": 54,
+        "independent_units": 2,
+        "train": {
+          "objects": 25,
+          "images": 8,
+          "units": 1
+        },
+        "val": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "test": {
+          "objects": 29,
+          "images": 10,
+          "units": 1
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 2
+        }
+      },
+      {
+        "class": "crop__rapeseed@1_leaf",
+        "objects": 2957,
+        "independent_units": 6,
+        "train": {
+          "objects": 2938,
+          "images": 85,
+          "units": 3
+        },
+        "val": {
+          "objects": 16,
+          "images": 10,
+          "units": 2
+        },
+        "test": {
+          "objects": 3,
+          "images": 3,
+          "units": 1
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "crop__rapeseed@2_leaf",
+        "objects": 6172,
+        "independent_units": 5,
+        "train": {
+          "objects": 6133,
+          "images": 82,
+          "units": 3
+        },
+        "val": {
+          "objects": 14,
+          "images": 7,
+          "units": 1
+        },
+        "test": {
+          "objects": 25,
+          "images": 5,
+          "units": 1
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "crop__rapeseed@3_9_leaf",
+        "objects": 5522,
+        "independent_units": 6,
+        "train": {
+          "objects": 4344,
+          "images": 111,
+          "units": 3
+        },
+        "val": {
+          "objects": 133,
+          "images": 14,
+          "units": 1
+        },
+        "test": {
+          "objects": 1045,
+          "images": 11,
+          "units": 2
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "crop__rapeseed@budding",
+        "objects": 122,
+        "independent_units": 2,
+        "train": {
+          "objects": 122,
+          "images": 9,
+          "units": 2
+        },
+        "val": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "test": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 2
+        }
+      },
+      {
+        "class": "crop__rapeseed@flowering",
+        "objects": 63,
+        "independent_units": 1,
+        "train": {
+          "objects": 63,
+          "images": 6,
+          "units": 1
+        },
+        "val": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "test": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 1
+        }
+      },
+      {
+        "class": "crop__rapeseed@seedling",
+        "objects": 28163,
+        "independent_units": 10,
+        "train": {
+          "objects": 28140,
+          "images": 115,
+          "units": 6
+        },
+        "val": {
+          "objects": 6,
+          "images": 5,
+          "units": 2
+        },
+        "test": {
+          "objects": 17,
+          "images": 8,
+          "units": 2
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "crop__rapeseed@stem_elongation",
+        "objects": 1763,
+        "independent_units": 7,
+        "train": {
+          "objects": 389,
+          "images": 83,
+          "units": 5
+        },
+        "val": {
+          "objects": 774,
+          "images": 20,
+          "units": 1
+        },
+        "test": {
+          "objects": 600,
+          "images": 7,
+          "units": 1
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "crop__soybean@emergence",
+        "objects": 548,
+        "independent_units": 2,
+        "train": {
+          "objects": 531,
+          "images": 28,
+          "units": 1
+        },
+        "val": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "test": {
+          "objects": 17,
+          "images": 4,
+          "units": 1
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 2
+        }
+      },
+      {
+        "class": "crop__soybean@vegetative",
+        "objects": 829,
+        "independent_units": 2,
+        "train": {
+          "objects": 756,
+          "images": 32,
+          "units": 1
+        },
+        "val": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "test": {
+          "objects": 73,
+          "images": 4,
+          "units": 1
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 2
+        }
+      },
+      {
+        "class": "crop__sunflower@emergence",
+        "objects": 1116,
+        "independent_units": 10,
+        "train": {
+          "objects": 1037,
+          "images": 36,
+          "units": 7
+        },
+        "val": {
+          "objects": 3,
+          "images": 2,
+          "units": 1
+        },
+        "test": {
+          "objects": 76,
+          "images": 26,
+          "units": 2
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "crop__sunflower@flowering",
+        "objects": 1,
+        "independent_units": 1,
+        "train": {
+          "objects": 1,
+          "images": 1,
+          "units": 1
+        },
+        "val": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "test": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 1
+        }
+      },
+      {
+        "class": "crop__sunflower@ripening",
+        "objects": 3,
+        "independent_units": 1,
+        "train": {
+          "objects": 3,
+          "images": 1,
+          "units": 1
+        },
+        "val": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "test": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 1
+        }
+      },
+      {
+        "class": "crop__sunflower@seed_filling",
+        "objects": 32,
+        "independent_units": 2,
+        "train": {
+          "objects": 32,
+          "images": 7,
+          "units": 2
+        },
+        "val": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "test": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 2
+        }
+      },
+      {
+        "class": "crop__sunflower@vegetative",
+        "objects": 217,
+        "independent_units": 8,
+        "train": {
+          "objects": 116,
+          "images": 23,
+          "units": 6
+        },
+        "val": {
+          "objects": 73,
+          "images": 20,
+          "units": 1
+        },
+        "test": {
+          "objects": 28,
+          "images": 13,
+          "units": 1
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "crop__wheat@grain_filling",
+        "objects": 2243,
+        "independent_units": 7,
+        "train": {
+          "objects": 2,
+          "images": 2,
+          "units": 2
+        },
+        "val": {
+          "objects": 2215,
+          "images": 18,
+          "units": 2
+        },
+        "test": {
+          "objects": 26,
+          "images": 5,
+          "units": 3
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "crop__wheat@heading_flowering",
+        "objects": 1495,
+        "independent_units": 9,
+        "train": {
+          "objects": 993,
+          "images": 11,
+          "units": 2
+        },
+        "val": {
+          "objects": 8,
+          "images": 7,
+          "units": 4
+        },
+        "test": {
+          "objects": 494,
+          "images": 6,
+          "units": 3
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "crop__wheat@ripening",
+        "objects": 993,
+        "independent_units": 4,
+        "train": {
+          "objects": 229,
+          "images": 8,
+          "units": 2
+        },
+        "val": {
+          "objects": 307,
+          "images": 4,
+          "units": 1
+        },
+        "test": {
+          "objects": 457,
+          "images": 6,
+          "units": 1
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "crop__wheat@stem_elongation",
+        "objects": 1620,
+        "independent_units": 14,
+        "train": {
+          "objects": 201,
+          "images": 17,
+          "units": 6
+        },
+        "val": {
+          "objects": 1241,
+          "images": 24,
+          "units": 4
+        },
+        "test": {
+          "objects": 178,
+          "images": 20,
+          "units": 4
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "crop__wheat_spike",
+        "objects": 2760,
+        "independent_units": 3,
+        "train": {
+          "objects": 178,
+          "images": 1,
+          "units": 1
+        },
+        "val": {
+          "objects": 1212,
+          "images": 9,
+          "units": 1
+        },
+        "test": {
+          "objects": 1370,
+          "images": 12,
+          "units": 1
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "damage__other",
+        "objects": 17512,
+        "independent_units": 32,
+        "train": {
+          "objects": 8853,
+          "images": 234,
+          "units": 13
+        },
+        "val": {
+          "objects": 2641,
+          "images": 75,
+          "units": 10
+        },
+        "test": {
+          "objects": 6018,
+          "images": 70,
+          "units": 9
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "disease__buckwheat__bacterial_blight",
+        "objects": 3,
+        "independent_units": 1,
+        "train": {
+          "objects": 3,
+          "images": 2,
+          "units": 1
+        },
+        "val": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "test": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 1
+        }
+      },
+      {
+        "class": "disease__buckwheat__downy_mildew",
+        "objects": 1,
+        "independent_units": 1,
+        "train": {
+          "objects": 1,
+          "images": 1,
+          "units": 1
+        },
+        "val": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "test": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 1
+        }
+      },
+      {
+        "class": "disease__buckwheat__gray_mold",
+        "objects": 1,
+        "independent_units": 1,
+        "train": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "val": {
+          "objects": 1,
+          "images": 1,
+          "units": 1
+        },
+        "test": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 1
+        }
+      },
+      {
+        "class": "disease__buckwheat__phytophthora_blight",
+        "objects": 1,
+        "independent_units": 1,
+        "train": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "val": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "test": {
+          "objects": 1,
+          "images": 1,
+          "units": 1
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 1
+        }
+      },
+      {
+        "class": "disease__cabbage__bacterial_soft_rot",
+        "objects": 16,
+        "independent_units": 1,
+        "train": {
+          "objects": 16,
+          "images": 1,
+          "units": 1
+        },
+        "val": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "test": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 1
+        }
+      },
+      {
+        "class": "disease__cabbage__black_rot",
+        "objects": 21,
+        "independent_units": 2,
+        "train": {
+          "objects": 21,
+          "images": 3,
+          "units": 2
+        },
+        "val": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "test": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 2
+        }
+      },
+      {
+        "class": "disease__cereal",
+        "objects": 21,
+        "independent_units": 13,
+        "train": {
+          "objects": 8,
+          "images": 6,
+          "units": 4
+        },
+        "val": {
+          "objects": 9,
+          "images": 6,
+          "units": 5
+        },
+        "test": {
+          "objects": 4,
+          "images": 4,
+          "units": 4
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "disease__cereal__leaf_spot",
+        "objects": 5217,
+        "independent_units": 23,
+        "train": {
+          "objects": 3237,
+          "images": 41,
+          "units": 10
+        },
+        "val": {
+          "objects": 1297,
+          "images": 34,
+          "units": 7
+        },
+        "test": {
+          "objects": 683,
+          "images": 26,
+          "units": 6
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "disease__cereal__rust",
+        "objects": 1031,
+        "independent_units": 3,
+        "train": {
+          "objects": 2,
+          "images": 2,
+          "units": 1
+        },
+        "val": {
+          "objects": 702,
+          "images": 14,
+          "units": 1
+        },
+        "test": {
+          "objects": 327,
+          "images": 8,
+          "units": 1
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "disease__cereal__segment_only",
+        "objects": 18,
+        "independent_units": 8,
+        "train": {
+          "objects": 13,
+          "images": 9,
+          "units": 5
+        },
+        "val": {
+          "objects": 2,
+          "images": 1,
+          "units": 1
+        },
+        "test": {
+          "objects": 3,
+          "images": 2,
+          "units": 2
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "disease__pea",
+        "objects": 1,
+        "independent_units": 1,
+        "train": {
+          "objects": 1,
+          "images": 1,
+          "units": 1
+        },
+        "val": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "test": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 1
+        }
+      },
+      {
+        "class": "disease__pea__ascochyta_blight",
+        "objects": 170,
+        "independent_units": 1,
+        "train": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "val": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "test": {
+          "objects": 170,
+          "images": 2,
+          "units": 1
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 1
+        }
+      },
+      {
+        "class": "disease__pea__rust",
+        "objects": 2,
+        "independent_units": 1,
+        "train": {
+          "objects": 2,
+          "images": 1,
+          "units": 1
+        },
+        "val": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "test": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 1
+        }
+      },
+      {
+        "class": "disease__potato",
+        "objects": 2,
+        "independent_units": 1,
+        "train": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "val": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "test": {
+          "objects": 2,
+          "images": 1,
+          "units": 1
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 1
+        }
+      },
+      {
+        "class": "disease__rapeseed",
+        "objects": 172,
+        "independent_units": 5,
+        "train": {
+          "objects": 167,
+          "images": 37,
+          "units": 3
+        },
+        "val": {
+          "objects": 1,
+          "images": 1,
+          "units": 1
+        },
+        "test": {
+          "objects": 4,
+          "images": 3,
+          "units": 1
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "disease__rapeseed__snow_mold",
+        "objects": 294,
+        "independent_units": 3,
+        "train": {
+          "objects": 16,
+          "images": 2,
+          "units": 1
+        },
+        "val": {
+          "objects": 135,
+          "images": 10,
+          "units": 1
+        },
+        "test": {
+          "objects": 143,
+          "images": 10,
+          "units": 1
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "disease__sunflower",
+        "objects": 3,
+        "independent_units": 3,
+        "train": {
+          "objects": 1,
+          "images": 1,
+          "units": 1
+        },
+        "val": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "test": {
+          "objects": 2,
+          "images": 2,
+          "units": 2
+        },
+        "covered": false,
+        "reason": {
+          "code": "conflict",
+          "text": "конфликт: класс покрывается сам по себе, но не вместе с уже покрытыми",
+          "note": "по результатам направленного поиска: вариант, покрывающий класс, найден, но в нём теряются уже покрытые классы",
+          "best_deviation_pp": 0.026
+        }
+      },
+      {
+        "class": "disease__sunflower__septoria_leaf_spot",
+        "objects": 2,
+        "independent_units": 1,
+        "train": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "val": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "test": {
+          "objects": 2,
+          "images": 1,
+          "units": 1
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 1
+        }
+      },
+      {
+        "class": "pest__barley",
+        "objects": 1674,
+        "independent_units": 8,
+        "train": {
+          "objects": 1061,
+          "images": 14,
+          "units": 5
+        },
+        "val": {
+          "objects": 2,
+          "images": 1,
+          "units": 1
+        },
+        "test": {
+          "objects": 611,
+          "images": 4,
+          "units": 2
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "pest__barley__aphid",
+        "objects": 1,
+        "independent_units": 1,
+        "train": {
+          "objects": 1,
+          "images": 1,
+          "units": 1
+        },
+        "val": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "test": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 1
+        }
+      },
+      {
+        "class": "pest__barley__cereal_flea_beetle",
+        "objects": 6,
+        "independent_units": 1,
+        "train": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "val": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "test": {
+          "objects": 6,
+          "images": 1,
+          "units": 1
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 1
+        }
+      },
+      {
+        "class": "pest__barley__cereal_fly",
+        "objects": 1,
+        "independent_units": 1,
+        "train": {
+          "objects": 1,
+          "images": 1,
+          "units": 1
+        },
+        "val": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "test": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 1
+        }
+      },
+      {
+        "class": "pest__barley__cereal_leaf_beetle",
+        "objects": 3,
+        "independent_units": 2,
+        "train": {
+          "objects": 3,
+          "images": 2,
+          "units": 2
+        },
+        "val": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "test": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 2
+        }
+      },
+      {
+        "class": "pest__barley__stem_fly",
+        "objects": 4,
+        "independent_units": 1,
+        "train": {
+          "objects": 4,
+          "images": 3,
+          "units": 1
+        },
+        "val": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "test": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 1
+        }
+      },
+      {
+        "class": "pest__barley__swedish_fly",
+        "objects": 19,
+        "independent_units": 1,
+        "train": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "val": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "test": {
+          "objects": 19,
+          "images": 3,
+          "units": 1
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 1
+        }
+      },
+      {
+        "class": "pest__barley__thrips",
+        "objects": 2,
+        "independent_units": 1,
+        "train": {
+          "objects": 2,
+          "images": 2,
+          "units": 1
+        },
+        "val": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "test": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 1
+        }
+      },
+      {
+        "class": "pest__buckwheat",
+        "objects": 1143,
+        "independent_units": 3,
+        "train": {
+          "objects": 410,
+          "images": 47,
+          "units": 1
+        },
+        "val": {
+          "objects": 162,
+          "images": 11,
+          "units": 1
+        },
+        "test": {
+          "objects": 571,
+          "images": 35,
+          "units": 1
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "pest__buckwheat__aphid",
+        "objects": 1,
+        "independent_units": 1,
+        "train": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "val": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "test": {
+          "objects": 1,
+          "images": 1,
+          "units": 1
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 1
+        }
+      },
+      {
+        "class": "pest__buckwheat__buckwheat_flea_beetle",
+        "objects": 6,
+        "independent_units": 2,
+        "train": {
+          "objects": 1,
+          "images": 1,
+          "units": 1
+        },
+        "val": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "test": {
+          "objects": 5,
+          "images": 3,
+          "units": 1
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 2
+        }
+      },
+      {
+        "class": "pest__buckwheat__cutworm",
+        "objects": 1,
+        "independent_units": 1,
+        "train": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "val": {
+          "objects": 1,
+          "images": 1,
+          "units": 1
+        },
+        "test": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 1
+        }
+      },
+      {
+        "class": "pest__buckwheat__plant_bug",
+        "objects": 1,
+        "independent_units": 1,
+        "train": {
+          "objects": 1,
+          "images": 1,
+          "units": 1
+        },
+        "val": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "test": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 1
+        }
+      },
+      {
+        "class": "pest__cabbage",
+        "objects": 3855,
+        "independent_units": 14,
+        "train": {
+          "objects": 1149,
+          "images": 42,
+          "units": 10
+        },
+        "val": {
+          "objects": 1443,
+          "images": 20,
+          "units": 2
+        },
+        "test": {
+          "objects": 1263,
+          "images": 11,
+          "units": 2
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "pest__cabbage__cabbage_moth",
+        "objects": 6,
+        "independent_units": 2,
+        "train": {
+          "objects": 6,
+          "images": 6,
+          "units": 2
+        },
+        "val": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "test": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 2
+        }
+      },
+      {
+        "class": "pest__cabbage__cabbage_root_fly",
+        "objects": 2,
+        "independent_units": 2,
+        "train": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "val": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "test": {
+          "objects": 2,
+          "images": 2,
+          "units": 2
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 2
+        }
+      },
+      {
+        "class": "pest__cabbage__diamondback_moth",
+        "objects": 10,
+        "independent_units": 4,
+        "train": {
+          "objects": 10,
+          "images": 8,
+          "units": 4
+        },
+        "val": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "test": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "covered": false,
+        "reason": {
+          "code": "conflict",
+          "text": "конфликт: класс покрывается сам по себе, но не вместе с уже покрытыми",
+          "note": "по результатам направленного поиска: вариант, покрывающий класс, найден, но в нём теряются уже покрытые классы",
+          "best_deviation_pp": 2.043
+        }
+      },
+      {
+        "class": "pest__oat",
+        "objects": 1391,
+        "independent_units": 8,
+        "train": {
+          "objects": 198,
+          "images": 14,
+          "units": 3
+        },
+        "val": {
+          "objects": 448,
+          "images": 11,
+          "units": 3
+        },
+        "test": {
+          "objects": 745,
+          "images": 17,
+          "units": 2
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "pest__oat__aphid",
+        "objects": 4,
+        "independent_units": 1,
+        "train": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "val": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "test": {
+          "objects": 4,
+          "images": 2,
+          "units": 1
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 1
+        }
+      },
+      {
+        "class": "pest__oat__cereal_flea_beetle",
+        "objects": 95,
+        "independent_units": 2,
+        "train": {
+          "objects": 91,
+          "images": 1,
+          "units": 1
+        },
+        "val": {
+          "objects": 4,
+          "images": 1,
+          "units": 1
+        },
+        "test": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 2
+        }
+      },
+      {
+        "class": "pest__oat__cereal_leaf_beetle",
+        "objects": 41,
+        "independent_units": 2,
+        "train": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "val": {
+          "objects": 9,
+          "images": 4,
+          "units": 1
+        },
+        "test": {
+          "objects": 32,
+          "images": 7,
+          "units": 1
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 2
+        }
+      },
+      {
+        "class": "pest__oat__hessian_fly",
+        "objects": 4,
+        "independent_units": 1,
+        "train": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "val": {
+          "objects": 4,
+          "images": 1,
+          "units": 1
+        },
+        "test": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 1
+        }
+      },
+      {
+        "class": "pest__oat__stem_fly",
+        "objects": 3,
+        "independent_units": 2,
+        "train": {
+          "objects": 1,
+          "images": 1,
+          "units": 1
+        },
+        "val": {
+          "objects": 2,
+          "images": 1,
+          "units": 1
+        },
+        "test": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 2
+        }
+      },
+      {
+        "class": "pest__oat__swedish_fly",
+        "objects": 1,
+        "independent_units": 1,
+        "train": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "val": {
+          "objects": 1,
+          "images": 1,
+          "units": 1
+        },
+        "test": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 1
+        }
+      },
+      {
+        "class": "pest__oat__thrips",
+        "objects": 102,
+        "independent_units": 3,
+        "train": {
+          "objects": 23,
+          "images": 2,
+          "units": 1
+        },
+        "val": {
+          "objects": 3,
+          "images": 2,
+          "units": 1
+        },
+        "test": {
+          "objects": 76,
+          "images": 5,
+          "units": 1
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "pest__pea",
+        "objects": 105,
+        "independent_units": 3,
+        "train": {
+          "objects": 103,
+          "images": 5,
+          "units": 1
+        },
+        "val": {
+          "objects": 1,
+          "images": 1,
+          "units": 1
+        },
+        "test": {
+          "objects": 1,
+          "images": 1,
+          "units": 1
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "pest__pea__nodule_weevil",
+        "objects": 169,
+        "independent_units": 4,
+        "train": {
+          "objects": 18,
+          "images": 2,
+          "units": 1
+        },
+        "val": {
+          "objects": 149,
+          "images": 3,
+          "units": 2
+        },
+        "test": {
+          "objects": 2,
+          "images": 1,
+          "units": 1
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "pest__potato",
+        "objects": 20,
+        "independent_units": 2,
+        "train": {
+          "objects": 20,
+          "images": 4,
+          "units": 2
+        },
+        "val": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "test": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 2
+        }
+      },
+      {
+        "class": "pest__potato__colorado_potato_beetle",
+        "objects": 18,
+        "independent_units": 1,
+        "train": {
+          "objects": 18,
+          "images": 5,
+          "units": 1
+        },
+        "val": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "test": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 1
+        }
+      },
+      {
+        "class": "pest__rapeseed",
+        "objects": 18437,
+        "independent_units": 9,
+        "train": {
+          "objects": 17393,
+          "images": 206,
+          "units": 6
+        },
+        "val": {
+          "objects": 676,
+          "images": 15,
+          "units": 1
+        },
+        "test": {
+          "objects": 368,
+          "images": 8,
+          "units": 2
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "pest__rapeseed__crucifer_flea_beetle",
+        "objects": 8,
+        "independent_units": 2,
+        "train": {
+          "objects": 7,
+          "images": 2,
+          "units": 1
+        },
+        "val": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "test": {
+          "objects": 1,
+          "images": 1,
+          "units": 1
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 2
+        }
+      },
+      {
+        "class": "pest__soybean",
+        "objects": 325,
+        "independent_units": 3,
+        "train": {
+          "objects": 315,
+          "images": 32,
+          "units": 1
+        },
+        "val": {
+          "objects": 6,
+          "images": 3,
+          "units": 1
+        },
+        "test": {
+          "objects": 4,
+          "images": 1,
+          "units": 1
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "pest__soybean__soybean_leaf_beetle",
+        "objects": 1,
+        "independent_units": 1,
+        "train": {
+          "objects": 1,
+          "images": 1,
+          "units": 1
+        },
+        "val": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "test": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 1
+        }
+      },
+      {
+        "class": "pest__sugar_beet__beet_weevil",
+        "objects": 2,
+        "independent_units": 2,
+        "train": {
+          "objects": 1,
+          "images": 1,
+          "units": 1
+        },
+        "val": {
+          "objects": 1,
+          "images": 1,
+          "units": 1
+        },
+        "test": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 2
+        }
+      },
+      {
+        "class": "pest__sunflower",
+        "objects": 1136,
+        "independent_units": 9,
+        "train": {
+          "objects": 879,
+          "images": 22,
+          "units": 6
+        },
+        "val": {
+          "objects": 47,
+          "images": 12,
+          "units": 1
+        },
+        "test": {
+          "objects": 210,
+          "images": 21,
+          "units": 2
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "pest__sunflower__meadow_moth",
+        "objects": 4,
+        "independent_units": 2,
+        "train": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "val": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "test": {
+          "objects": 4,
+          "images": 3,
+          "units": 2
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 2
+        }
+      },
+      {
+        "class": "pest__sunflower__sunflower_moth",
+        "objects": 5,
+        "independent_units": 1,
+        "train": {
+          "objects": 5,
+          "images": 2,
+          "units": 1
+        },
+        "val": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "test": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 1
+        }
+      },
+      {
+        "class": "pest__wheat",
+        "objects": 2250,
+        "independent_units": 15,
+        "train": {
+          "objects": 713,
+          "images": 23,
+          "units": 5
+        },
+        "val": {
+          "objects": 1082,
+          "images": 16,
+          "units": 4
+        },
+        "test": {
+          "objects": 455,
+          "images": 18,
+          "units": 6
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "pest__wheat__aphid",
+        "objects": 16,
+        "independent_units": 2,
+        "train": {
+          "objects": 14,
+          "images": 7,
+          "units": 1
+        },
+        "val": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "test": {
+          "objects": 2,
+          "images": 2,
+          "units": 1
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 2
+        }
+      },
+      {
+        "class": "pest__wheat__cereal_flea_beetle",
+        "objects": 8,
+        "independent_units": 2,
+        "train": {
+          "objects": 4,
+          "images": 2,
+          "units": 1
+        },
+        "val": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "test": {
+          "objects": 4,
+          "images": 4,
+          "units": 1
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 2
+        }
+      },
+      {
+        "class": "pest__wheat__cereal_ground_beetle",
+        "objects": 2,
+        "independent_units": 1,
+        "train": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "val": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "test": {
+          "objects": 2,
+          "images": 2,
+          "units": 1
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 1
+        }
+      },
+      {
+        "class": "pest__wheat__cereal_leaf_beetle",
+        "objects": 430,
+        "independent_units": 5,
+        "train": {
+          "objects": 218,
+          "images": 8,
+          "units": 2
+        },
+        "val": {
+          "objects": 208,
+          "images": 6,
+          "units": 2
+        },
+        "test": {
+          "objects": 4,
+          "images": 2,
+          "units": 1
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "pest__wheat__stem_fly",
+        "objects": 2,
+        "independent_units": 2,
+        "train": {
+          "objects": 1,
+          "images": 1,
+          "units": 1
+        },
+        "val": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "test": {
+          "objects": 1,
+          "images": 1,
+          "units": 1
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 2
+        }
+      },
+      {
+        "class": "pest__wheat__thrips",
+        "objects": 383,
+        "independent_units": 1,
+        "train": {
+          "objects": 383,
+          "images": 8,
+          "units": 1
+        },
+        "val": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "test": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 1
+        }
+      },
+      {
+        "class": "pest__wheat__wheat_fly",
+        "objects": 1,
+        "independent_units": 1,
+        "train": {
+          "objects": 1,
+          "images": 1,
+          "units": 1
+        },
+        "val": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "test": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 1
+        }
+      },
+      {
+        "class": "pest__wheat__wheat_stem_sawfly",
+        "objects": 1,
+        "independent_units": 1,
+        "train": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "val": {
+          "objects": 1,
+          "images": 1,
+          "units": 1
+        },
+        "test": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 1
+        }
+      },
+      {
+        "class": "weed__annual_bluegrass",
+        "objects": 43,
+        "independent_units": 9,
+        "train": {
+          "objects": 37,
+          "images": 15,
+          "units": 7
+        },
+        "val": {
+          "objects": 1,
+          "images": 1,
+          "units": 1
+        },
+        "test": {
+          "objects": 5,
+          "images": 1,
+          "units": 1
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "weed__black_bindweed",
+        "objects": 2391,
+        "independent_units": 32,
+        "train": {
+          "objects": 1937,
+          "images": 145,
+          "units": 10
+        },
+        "val": {
+          "objects": 186,
+          "images": 46,
+          "units": 11
+        },
+        "test": {
+          "objects": 268,
+          "images": 52,
+          "units": 11
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "weed__black_medick",
+        "objects": 39,
+        "independent_units": 3,
+        "train": {
+          "objects": 1,
+          "images": 1,
+          "units": 1
+        },
+        "val": {
+          "objects": 1,
+          "images": 1,
+          "units": 1
+        },
+        "test": {
+          "objects": 37,
+          "images": 3,
+          "units": 1
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "weed__black_nightshade",
+        "objects": 4,
+        "independent_units": 3,
+        "train": {
+          "objects": 1,
+          "images": 1,
+          "units": 1
+        },
+        "val": {
+          "objects": 2,
+          "images": 1,
+          "units": 1
+        },
+        "test": {
+          "objects": 1,
+          "images": 1,
+          "units": 1
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "weed__borage",
+        "objects": 9,
+        "independent_units": 1,
+        "train": {
+          "objects": 9,
+          "images": 6,
+          "units": 1
+        },
+        "val": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "test": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 1
+        }
+      },
+      {
+        "class": "weed__broadleaf_plantain",
+        "objects": 10,
+        "independent_units": 3,
+        "train": {
+          "objects": 4,
+          "images": 1,
+          "units": 1
+        },
+        "val": {
+          "objects": 2,
+          "images": 1,
+          "units": 1
+        },
+        "test": {
+          "objects": 4,
+          "images": 2,
+          "units": 1
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "weed__canada_thistle",
+        "objects": 1144,
+        "independent_units": 26,
+        "train": {
+          "objects": 950,
+          "images": 80,
+          "units": 13
+        },
+        "val": {
+          "objects": 59,
+          "images": 11,
+          "units": 5
+        },
+        "test": {
+          "objects": 135,
+          "images": 23,
+          "units": 8
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "weed__canadian_fleabane",
+        "objects": 39,
+        "independent_units": 2,
+        "train": {
+          "objects": 38,
+          "images": 7,
+          "units": 1
+        },
+        "val": {
+          "objects": 1,
+          "images": 1,
+          "units": 1
+        },
+        "test": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 2
+        }
+      },
+      {
+        "class": "weed__charlock",
+        "objects": 25,
+        "independent_units": 9,
+        "train": {
+          "objects": 8,
+          "images": 5,
+          "units": 3
+        },
+        "val": {
+          "objects": 13,
+          "images": 5,
+          "units": 2
+        },
+        "test": {
+          "objects": 4,
+          "images": 4,
+          "units": 4
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "weed__cleavers",
+        "objects": 1212,
+        "independent_units": 25,
+        "train": {
+          "objects": 726,
+          "images": 79,
+          "units": 12
+        },
+        "val": {
+          "objects": 132,
+          "images": 41,
+          "units": 5
+        },
+        "test": {
+          "objects": 354,
+          "images": 38,
+          "units": 8
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "weed__common_chickweed",
+        "objects": 293,
+        "independent_units": 8,
+        "train": {
+          "objects": 1,
+          "images": 1,
+          "units": 1
+        },
+        "val": {
+          "objects": 267,
+          "images": 8,
+          "units": 4
+        },
+        "test": {
+          "objects": 25,
+          "images": 6,
+          "units": 3
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "weed__common_cocklebur",
+        "objects": 6,
+        "independent_units": 2,
+        "train": {
+          "objects": 6,
+          "images": 2,
+          "units": 2
+        },
+        "val": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "test": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 2
+        }
+      },
+      {
+        "class": "weed__common_dandelion",
+        "objects": 241,
+        "independent_units": 19,
+        "train": {
+          "objects": 72,
+          "images": 30,
+          "units": 10
+        },
+        "val": {
+          "objects": 39,
+          "images": 11,
+          "units": 6
+        },
+        "test": {
+          "objects": 130,
+          "images": 10,
+          "units": 3
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "weed__common_fumitory",
+        "objects": 318,
+        "independent_units": 17,
+        "train": {
+          "objects": 102,
+          "images": 31,
+          "units": 8
+        },
+        "val": {
+          "objects": 81,
+          "images": 9,
+          "units": 4
+        },
+        "test": {
+          "objects": 135,
+          "images": 19,
+          "units": 5
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "weed__common_groundsel",
+        "objects": 3,
+        "independent_units": 2,
+        "train": {
+          "objects": 2,
+          "images": 1,
+          "units": 1
+        },
+        "val": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "test": {
+          "objects": 1,
+          "images": 1,
+          "units": 1
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 2
+        }
+      },
+      {
+        "class": "weed__common_hemp_nettle",
+        "objects": 424,
+        "independent_units": 20,
+        "train": {
+          "objects": 311,
+          "images": 85,
+          "units": 11
+        },
+        "val": {
+          "objects": 72,
+          "images": 24,
+          "units": 5
+        },
+        "test": {
+          "objects": 41,
+          "images": 14,
+          "units": 4
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "weed__common_mallow",
+        "objects": 14,
+        "independent_units": 2,
+        "train": {
+          "objects": 14,
+          "images": 9,
+          "units": 2
+        },
+        "val": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "test": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 2
+        }
+      },
+      {
+        "class": "weed__common_mugwort",
+        "objects": 11,
+        "independent_units": 6,
+        "train": {
+          "objects": 3,
+          "images": 2,
+          "units": 2
+        },
+        "val": {
+          "objects": 6,
+          "images": 3,
+          "units": 2
+        },
+        "test": {
+          "objects": 2,
+          "images": 2,
+          "units": 2
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "weed__common_orache",
+        "objects": 164,
+        "independent_units": 12,
+        "train": {
+          "objects": 127,
+          "images": 15,
+          "units": 7
+        },
+        "val": {
+          "objects": 3,
+          "images": 1,
+          "units": 1
+        },
+        "test": {
+          "objects": 34,
+          "images": 5,
+          "units": 4
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "weed__common_ragweed",
+        "objects": 47,
+        "independent_units": 7,
+        "train": {
+          "objects": 3,
+          "images": 2,
+          "units": 1
+        },
+        "val": {
+          "objects": 43,
+          "images": 19,
+          "units": 5
+        },
+        "test": {
+          "objects": 1,
+          "images": 1,
+          "units": 1
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "weed__common_storksbill",
+        "objects": 45,
+        "independent_units": 6,
+        "train": {
+          "objects": 14,
+          "images": 3,
+          "units": 3
+        },
+        "val": {
+          "objects": 21,
+          "images": 11,
+          "units": 2
+        },
+        "test": {
+          "objects": 10,
+          "images": 3,
+          "units": 1
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "weed__corn_spurrey",
+        "objects": 10,
+        "independent_units": 2,
+        "train": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "val": {
+          "objects": 4,
+          "images": 3,
+          "units": 1
+        },
+        "test": {
+          "objects": 6,
+          "images": 2,
+          "units": 1
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 2
+        }
+      },
+      {
+        "class": "weed__cornflower",
+        "objects": 1359,
+        "independent_units": 9,
+        "train": {
+          "objects": 1288,
+          "images": 23,
+          "units": 4
+        },
+        "val": {
+          "objects": 68,
+          "images": 10,
+          "units": 3
+        },
+        "test": {
+          "objects": 3,
+          "images": 3,
+          "units": 2
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "weed__couch_grass",
+        "objects": 325,
+        "independent_units": 18,
+        "train": {
+          "objects": 90,
+          "images": 17,
+          "units": 7
+        },
+        "val": {
+          "objects": 15,
+          "images": 9,
+          "units": 5
+        },
+        "test": {
+          "objects": 220,
+          "images": 13,
+          "units": 6
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "weed__field_bindweed",
+        "objects": 3588,
+        "independent_units": 36,
+        "train": {
+          "objects": 2805,
+          "images": 228,
+          "units": 19
+        },
+        "val": {
+          "objects": 295,
+          "images": 63,
+          "units": 9
+        },
+        "test": {
+          "objects": 488,
+          "images": 77,
+          "units": 8
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "weed__field_gromwell",
+        "objects": 136,
+        "independent_units": 6,
+        "train": {
+          "objects": 111,
+          "images": 8,
+          "units": 2
+        },
+        "val": {
+          "objects": 24,
+          "images": 10,
+          "units": 3
+        },
+        "test": {
+          "objects": 1,
+          "images": 1,
+          "units": 1
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "weed__field_millet",
+        "objects": 5225,
+        "independent_units": 31,
+        "train": {
+          "objects": 3250,
+          "images": 155,
+          "units": 16
+        },
+        "val": {
+          "objects": 438,
+          "images": 40,
+          "units": 6
+        },
+        "test": {
+          "objects": 1537,
+          "images": 96,
+          "units": 9
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "weed__field_pennycress",
+        "objects": 1446,
+        "independent_units": 23,
+        "train": {
+          "objects": 843,
+          "images": 59,
+          "units": 10
+        },
+        "val": {
+          "objects": 166,
+          "images": 36,
+          "units": 8
+        },
+        "test": {
+          "objects": 437,
+          "images": 23,
+          "units": 5
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "weed__green_foxtail",
+        "objects": 201,
+        "independent_units": 14,
+        "train": {
+          "objects": 149,
+          "images": 44,
+          "units": 9
+        },
+        "val": {
+          "objects": 9,
+          "images": 3,
+          "units": 1
+        },
+        "test": {
+          "objects": 43,
+          "images": 16,
+          "units": 4
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "weed__horsetail",
+        "objects": 464,
+        "independent_units": 13,
+        "train": {
+          "objects": 49,
+          "images": 26,
+          "units": 5
+        },
+        "val": {
+          "objects": 91,
+          "images": 11,
+          "units": 4
+        },
+        "test": {
+          "objects": 324,
+          "images": 18,
+          "units": 4
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "weed__ladys_thumb",
+        "objects": 19,
+        "independent_units": 2,
+        "train": {
+          "objects": 6,
+          "images": 1,
+          "units": 1
+        },
+        "val": {
+          "objects": 13,
+          "images": 6,
+          "units": 1
+        },
+        "test": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 2
+        }
+      },
+      {
+        "class": "weed__lambs_quarters",
+        "objects": 4903,
+        "independent_units": 41,
+        "train": {
+          "objects": 3022,
+          "images": 109,
+          "units": 18
+        },
+        "val": {
+          "objects": 1206,
+          "images": 44,
+          "units": 9
+        },
+        "test": {
+          "objects": 675,
+          "images": 66,
+          "units": 14
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "weed__leafy_spurge",
+        "objects": 27,
+        "independent_units": 1,
+        "train": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "val": {
+          "objects": 27,
+          "images": 4,
+          "units": 1
+        },
+        "test": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 1
+        }
+      },
+      {
+        "class": "weed__loose_silky_bent",
+        "objects": 83,
+        "independent_units": 10,
+        "train": {
+          "objects": 28,
+          "images": 4,
+          "units": 4
+        },
+        "val": {
+          "objects": 20,
+          "images": 8,
+          "units": 4
+        },
+        "test": {
+          "objects": 35,
+          "images": 2,
+          "units": 2
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "weed__non_fragrant_chamomile",
+        "objects": 465,
+        "independent_units": 7,
+        "train": {
+          "objects": 156,
+          "images": 13,
+          "units": 3
+        },
+        "val": {
+          "objects": 307,
+          "images": 17,
+          "units": 3
+        },
+        "test": {
+          "objects": 2,
+          "images": 1,
+          "units": 1
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "weed__pale_persicaria",
+        "objects": 3,
+        "independent_units": 1,
+        "train": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "val": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "test": {
+          "objects": 3,
+          "images": 1,
+          "units": 1
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 1
+        }
+      },
+      {
+        "class": "weed__pale_smartweed",
+        "objects": 99,
+        "independent_units": 6,
+        "train": {
+          "objects": 16,
+          "images": 10,
+          "units": 3
+        },
+        "val": {
+          "objects": 61,
+          "images": 11,
+          "units": 2
+        },
+        "test": {
+          "objects": 22,
+          "images": 13,
+          "units": 1
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "weed__persian_speedwell",
+        "objects": 22,
+        "independent_units": 3,
+        "train": {
+          "objects": 19,
+          "images": 2,
+          "units": 1
+        },
+        "val": {
+          "objects": 2,
+          "images": 2,
+          "units": 1
+        },
+        "test": {
+          "objects": 1,
+          "images": 1,
+          "units": 1
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "weed__prostrate_knotweed",
+        "objects": 2106,
+        "independent_units": 15,
+        "train": {
+          "objects": 2086,
+          "images": 27,
+          "units": 8
+        },
+        "val": {
+          "objects": 14,
+          "images": 7,
+          "units": 5
+        },
+        "test": {
+          "objects": 6,
+          "images": 3,
+          "units": 2
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "weed__prostrate_pigweed",
+        "objects": 63,
+        "independent_units": 9,
+        "train": {
+          "objects": 15,
+          "images": 10,
+          "units": 3
+        },
+        "val": {
+          "objects": 31,
+          "images": 11,
+          "units": 3
+        },
+        "test": {
+          "objects": 17,
+          "images": 5,
+          "units": 3
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "weed__purple_deadnettle",
+        "objects": 105,
+        "independent_units": 4,
+        "train": {
+          "objects": 87,
+          "images": 8,
+          "units": 2
+        },
+        "val": {
+          "objects": 15,
+          "images": 2,
+          "units": 1
+        },
+        "test": {
+          "objects": 3,
+          "images": 1,
+          "units": 1
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "weed__purslane",
+        "objects": 24,
+        "independent_units": 4,
+        "train": {
+          "objects": 5,
+          "images": 3,
+          "units": 1
+        },
+        "val": {
+          "objects": 2,
+          "images": 2,
+          "units": 2
+        },
+        "test": {
+          "objects": 17,
+          "images": 2,
+          "units": 1
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "weed__redroot_pigweed",
+        "objects": 4686,
+        "independent_units": 31,
+        "train": {
+          "objects": 1196,
+          "images": 111,
+          "units": 17
+        },
+        "val": {
+          "objects": 3140,
+          "images": 55,
+          "units": 5
+        },
+        "test": {
+          "objects": 350,
+          "images": 35,
+          "units": 9
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "weed__russian_dock",
+        "objects": 8,
+        "independent_units": 4,
+        "train": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "val": {
+          "objects": 4,
+          "images": 3,
+          "units": 3
+        },
+        "test": {
+          "objects": 4,
+          "images": 1,
+          "units": 1
+        },
+        "covered": false,
+        "reason": {
+          "code": "conflict",
+          "text": "конфликт: класс покрывается сам по себе, но не вместе с уже покрытыми",
+          "note": "по результатам направленного поиска: вариант, покрывающий класс, найден, но в нём теряются уже покрытые классы",
+          "best_deviation_pp": 0.011
+        }
+      },
+      {
+        "class": "weed__russian_thistle",
+        "objects": 62,
+        "independent_units": 6,
+        "train": {
+          "objects": 2,
+          "images": 1,
+          "units": 1
+        },
+        "val": {
+          "objects": 1,
+          "images": 1,
+          "units": 1
+        },
+        "test": {
+          "objects": 59,
+          "images": 15,
+          "units": 4
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "weed__shepherds_purse",
+        "objects": 822,
+        "independent_units": 17,
+        "train": {
+          "objects": 468,
+          "images": 86,
+          "units": 8
+        },
+        "val": {
+          "objects": 289,
+          "images": 32,
+          "units": 5
+        },
+        "test": {
+          "objects": 65,
+          "images": 9,
+          "units": 4
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "weed__sow_thistle",
+        "objects": 4747,
+        "independent_units": 34,
+        "train": {
+          "objects": 2220,
+          "images": 119,
+          "units": 18
+        },
+        "val": {
+          "objects": 1558,
+          "images": 73,
+          "units": 7
+        },
+        "test": {
+          "objects": 969,
+          "images": 48,
+          "units": 9
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "weed__sun_spurge",
+        "objects": 2,
+        "independent_units": 1,
+        "train": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "val": {
+          "objects": 2,
+          "images": 1,
+          "units": 1
+        },
+        "test": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 1
+        }
+      },
+      {
+        "class": "weed__tufted_vetch",
+        "objects": 40,
+        "independent_units": 1,
+        "train": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "val": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "test": {
+          "objects": 40,
+          "images": 4,
+          "units": 1
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 1
+        }
+      },
+      {
+        "class": "weed__white_campion",
+        "objects": 21,
+        "independent_units": 5,
+        "train": {
+          "objects": 3,
+          "images": 1,
+          "units": 1
+        },
+        "val": {
+          "objects": 11,
+          "images": 7,
+          "units": 3
+        },
+        "test": {
+          "objects": 7,
+          "images": 2,
+          "units": 1
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "weed__wild_oat",
+        "objects": 292,
+        "independent_units": 6,
+        "train": {
+          "objects": 184,
+          "images": 6,
+          "units": 3
+        },
+        "val": {
+          "objects": 90,
+          "images": 18,
+          "units": 1
+        },
+        "test": {
+          "objects": 18,
+          "images": 2,
+          "units": 2
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "weed__wild_radish",
+        "objects": 900,
+        "independent_units": 10,
+        "train": {
+          "objects": 19,
+          "images": 8,
+          "units": 4
+        },
+        "val": {
+          "objects": 804,
+          "images": 18,
+          "units": 4
+        },
+        "test": {
+          "objects": 77,
+          "images": 9,
+          "units": 2
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "weed__wild_violet",
+        "objects": 2518,
+        "independent_units": 15,
+        "train": {
+          "objects": 1310,
+          "images": 50,
+          "units": 7
+        },
+        "val": {
+          "objects": 1046,
+          "images": 55,
+          "units": 5
+        },
+        "test": {
+          "objects": 162,
+          "images": 13,
+          "units": 3
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "weed__wintercress",
+        "objects": 1547,
+        "independent_units": 19,
+        "train": {
+          "objects": 1248,
+          "images": 137,
+          "units": 11
+        },
+        "val": {
+          "objects": 147,
+          "images": 26,
+          "units": 4
+        },
+        "test": {
+          "objects": 152,
+          "images": 11,
+          "units": 4
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "weed__witchgrass",
+        "objects": 10893,
+        "independent_units": 15,
+        "train": {
+          "objects": 2140,
+          "images": 76,
+          "units": 7
+        },
+        "val": {
+          "objects": 37,
+          "images": 3,
+          "units": 2
+        },
+        "test": {
+          "objects": 8716,
+          "images": 57,
+          "units": 6
+        },
+        "covered": true,
+        "reason": null
+      },
+      {
+        "class": "weed__wormwood",
+        "objects": 157,
+        "independent_units": 2,
+        "train": {
+          "objects": 108,
+          "images": 5,
+          "units": 1
+        },
+        "val": {
+          "objects": 49,
+          "images": 2,
+          "units": 1
+        },
+        "test": {
+          "objects": 0,
+          "images": 0,
+          "units": 0
+        },
+        "covered": false,
+        "reason": {
+          "code": "too_few_units",
+          "text": "мало выездов: для покрытия нужны выезды в train, val и test",
+          "units": 2
+        }
+      },
+      {
+        "class": "weed__yellow_foxtail",
+        "objects": 39,
+        "independent_units": 3,
+        "train": {
+          "objects": 1,
+          "images": 1,
+          "units": 1
+        },
+        "val": {
+          "objects": 3,
+          "images": 2,
+          "units": 1
+        },
+        "test": {
+          "objects": 35,
+          "images": 5,
+          "units": 1
+        },
+        "covered": true,
+        "reason": null
+      }
     ]
   },
   "distribution": {
     "crop_tv_distance": {
-      "train_val": 0.4529,
-      "train_test": 0.5307,
-      "val_test": 0.5217
+      "train_val": 0.4486,
+      "train_test": 0.6162,
+      "val_test": 0.5126
     },
     "kind_shares": {
       "train": {
-        "pest": 0.129923,
-        "damage": 0.056722,
-        "crop": 0.630657,
-        "weed": 0.170672,
-        "disease": 0.012026
+        "pest": 0.133812,
+        "damage": 0.051381,
+        "crop": 0.636177,
+        "weed": 0.158386,
+        "disease": 0.020244
       },
       "val": {
-        "crop": 0.488777,
-        "weed": 0.231554,
-        "pest": 0.149027,
-        "damage": 0.062573,
-        "disease": 0.068069
+        "crop": 0.459509,
+        "weed": 0.295704,
+        "pest": 0.115108,
+        "damage": 0.071529,
+        "disease": 0.05815
       },
       "test": {
-        "crop": 0.253589,
-        "damage": 0.147013,
-        "weed": 0.431477,
-        "pest": 0.103191,
-        "disease": 0.064731
+        "crop": 0.257102,
+        "damage": 0.16297,
+        "weed": 0.424649,
+        "pest": 0.118964,
+        "disease": 0.036315
       }
     }
   },
   "reproducibility": {
     "seed": 42,
-    "assignment_sha256": "1a4cf9b537b89c0ca32accc400865e39f335fec01e018251597abf2675ab89e4",
+    "assignment_sha256": "61efed51076daf2388da994e14364e9aeaecb9bb5975ac118a8814a08e85a484",
     "note": "при том же манифесте, seed и методе разбиение совпадает до байта"
-  },
-  "runtime_seconds": 1.608
+  }
 }
